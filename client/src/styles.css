@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — §2 */
+  --color-gray-950: #0B0C0E;
+  --color-gray-900: #15171B;
+  --color-gray-800: #1F2227;
+  --color-gray-700: #2A2E35;
+  --color-gray-500: #6B7280;
+  --color-gray-300: #D1D5DB;
+  --color-gray-100: #F2F3F5;
+
+  --color-accent: #E8A33D;
+  --color-success: #1E9E6B;
+  --color-warning: #C77D22;
+  --color-danger: #D64545;
+  --color-scaffold: #3B4250;
+
+  /* Radius — §8 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 26px;
+
+  /* Easing — §9 */
+  --ease-sprint: cubic-bezier(.22,1,.36,1);
+  --ease-bounce: cubic-bezier(.34,1.56,.64,1);
+}
