@@ -1,7 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
+
+
+.jetbrains-mono-typo {
+  font-family: "JetBrains Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.inter-typo {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
 
 @theme {
   /* Colors — §2 */
+  --font-jetbrains: "JetBrains Mono", monospace;
+  --font-inter: "Inter", sans-serif;
   --color-gray-950: #0B0C0E;
   --color-gray-900: #15171B;
   --color-gray-800: #1F2227;
@@ -21,8 +41,9 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-pill: 26px;
-
+ 
   /* Easing — §9 */
   --ease-sprint: cubic-bezier(.22,1,.36,1);
+  --ease-wsprint: cubic-bezier(.22,1,.36,1);
   --ease-bounce: cubic-bezier(.34,1.56,.64,1);
 }
