@@ -47,3 +47,43 @@
   --ease-wsprint: cubic-bezier(.22,1,.36,1);
   --ease-bounce: cubic-bezier(.34,1.56,.64,1);
 }
+
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+
+@keyframes slideOutLeft {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-6px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+ 
+.slide-out-left {
+  animation: slideOutLeft 320ms cubic-bezier(0.4, 0, 1, 1) both;
+}

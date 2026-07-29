@@ -2,7 +2,8 @@
 
 
 <div class="min-h-screen flex items-center justify-center bg-gray-100">
-  <div animate.enter="card-enter" class="relative w-[439px] bg-white rounded-lg border border-gray-300 overflow-hidden">
+  @if (!isLeaving()) {
+  <div animate.enter="card-enter" animate.leave="slide-out-left" class="relative w-[439px] bg-white rounded-lg border border-gray-300 overflow-hidden">
     <div class="absolute top-0 left-0 right-0 h-1 bg-accent"></div>
 
     <div class="p-8 pt-10">
@@ -106,6 +107,7 @@
         <p *ngIf="error" animate.enter="toast-enter" class="text-sm text-danger mb-4">{{ error }}</p>
 
         <button
+          (click) = "SetisLeaving(true)"
           type="submit"
           [disabled]="loading"
           class="w-full bg-gray-950 text-white rounded-md py-2.5 text-sm font-medium hover:bg-gray-800 hover:cursor-pointer  transition-colors disabled:opacity-60">
@@ -114,4 +116,5 @@
       </form>
     </div>
   </div>
+}
 </div>

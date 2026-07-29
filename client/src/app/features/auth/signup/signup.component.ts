@@ -1,10 +1,11 @@
-import { Component,inject  } from '@angular/core';
+import { Component,inject, signal  } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { matchPasswordValidator } from './passwordMatchValidator';
+import { delay, of, timer } from 'rxjs';
 
 @Component({
   selector: 'app-signup',
@@ -40,7 +41,8 @@ export class SignupComponent {
   }
 );
 
-  
+ public isLeaving = signal(false);
+ 
 
   constructor(private auth: AuthService, private router: Router) {}
 
@@ -48,15 +50,21 @@ export class SignupComponent {
     return this.profileForm.controls;
   }
 
+  SetisLeaving(value: boolean)
+  {
+    this.isLeaving.set(value);
+  }
 
   onSubmit() {
     this.loading = true;
     this.error = '';
-
-    this.router.navigate(['/auth/onboard'], { queryParams: { email: this.profileForm.controls.email.value, password: this.f.password.value } })
-
-    // Placeholder — swap for real BFF call: this.auth.register(this.email, this.password)
-  /*   */ //this part would be at the end ofonboarding 
+    this.isLeaving.set(true);
+    
+    of(null).pipe(
+      delay(320) //100 milliseconds 
+    ).subscribe(() => {
+     this.router.navigate(['/auth/onboard'], { queryParams: { email: this.profileForm.controls.email.value, password: this.f.password.value } })
+   });
   }
 
   onGoogleSignup()

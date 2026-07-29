@@ -1,0 +1,46 @@
+<div class="flex items-center justify-center min-h-screen bg-white">
+  <div class="slide-in-left flex flex-col items-center text-center px-6" style="width: 380px;">
+
+    <!-- Icon: outer ring 95x95, bg #F3F4F6, border #C5C6CC; inner check circle #10B981 -->
+    <div
+      class="flex items-center justify-center rounded-full mb-8"
+      style="width: 95px; height: 95px; background-color: #F3F4F6; border: 1px solid #C5C6CC;"
+    >
+      <div
+        class="flex items-center justify-center rounded-full"
+        style="width: 53px; height: 53px; background-color: #10B981;"
+      >
+        <svg viewBox="0 0 24 24" fill="none" style="width: 24px; height: 24px;">
+          <path
+            d="M9.5 16.2 5.3 12l-1.4 1.4L9.5 19 21 7.5l-1.4-1.4L9.5 16.2z"
+            fill="white"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold mb-4" style="color: #111827;">
+      You're all set
+    </h1>
+
+    <!-- Description -->
+    <p class="text-base leading-relaxed mb-8" style="color: #585F6C;">
+      Your tenant workspace has been successfully provisioned and is ready for use.
+    </p>
+
+    <!-- Button: 211.333 x 52, rx 8, bg #212B3A -->
+    <button
+      type="button"
+      (click)="goToDashboard()"
+      class="flex items-center justify-center gap-2 font-mono text-sm text-white transition-colors hover:opacity-90"
+      style="width: 211px; height: 52px; background-color: #212B3A; border-radius: 8px;"
+    >
+      Go to dashboard
+      <svg viewBox="0 0 24 24" fill="none" style="width: 16px; height: 16px;">
+        <path d="M13.333 5.333 12.14 6.527l3.807 3.806H4v1.667h11.947l-3.807 3.806 1.193 1.194L20 12l-6.667-6.667z" fill="white"/>
+      </svg>
+    </button>
+
+  </div>
+</div>

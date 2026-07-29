@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {  OnInit, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
+import { delay, of } from 'rxjs';
 
 interface TeamSizeOption {
   id: string;
@@ -16,10 +17,13 @@ interface TeamSizeOption {
   imports: [CommonModule, FormsModule],
   templateUrl: './onboarding.component.html',
 })
+
+
 export class OnboardingComponent {
-
-    constructor(private auth: AuthService) {}
-
+  private auth = inject(AuthService);
+  public ButtonState = signal("Continue");  
+  public router = inject(Router);
+  
   title = 'Tell us about your business';
   description =
     'Set up your workspace by providing some basic details about your organization.';
@@ -53,23 +57,37 @@ export class OnboardingComponent {
   }
 
   private route = inject(ActivatedRoute); 
+  public isLeaving = signal(false);
+
+  setIsLeaving(value : boolean)
+  {
+    this.isLeaving.set(value);
+  }
 
   onContinue(): void {
     if (!this.canContinue) {
       return;
     }
 
-      this.auth.register(
-         this.route.snapshot.queryParamMap.get('email') ?? "",
-         this.route.snapshot.queryParamMap.get('password') ?? "",
-         this.businessName,
-         this.businessName
-        ).subscribe({
-      next: (res) => console.log('Registered', res),
-      error: (err) => console.error('Registration failed', err),
+    this.ButtonState.update((value) => value = "Registering..." );
+    this.setIsLeaving(true);
+
+    of(null).pipe(
+      delay(320) //100 milliseconds 
+    ).subscribe(() => {
+        this.auth.register(
+          this.route.snapshot.queryParamMap.get('email') ?? "",
+          this.route.snapshot.queryParamMap.get('password') ?? "",
+          this.businessName,
+          this.businessName
+          ).subscribe({
+        next: (res) => console.log('Registered', res),
+        error: (err) => console.error('Registration failed', err),
+      });
+
+      this.router.navigate(['/auth/onboard-success']);
     });
 
-    // wire up with Router.navigate(['/onboarding/step-2']) or emit an @Output()
     console.log('Continue', {
       email: this.route.snapshot.queryParamMap.get('email'),
       password: this.route.snapshot.queryParamMap.get('password'),

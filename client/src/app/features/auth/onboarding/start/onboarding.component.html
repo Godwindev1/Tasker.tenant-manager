@@ -1,94 +1,100 @@
 <div class="min-h-screen bg-[#FBF8FA] flex flex-col items-center justify-center px-4">
-  <!-- Brand -->
-  <div class="flex items-center gap-2 font-display font-bold text-xl text-[#212B3A] mb-10">
-    <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6" />
-      <path d="M7 10l2.5 2L7 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M12.5 14h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-    </svg>
-    <span>Console</span>
-  </div>
+ 
+  @if(!isLeaving())
+  {
+  <section animate.enter="slide-in-left" animate.leave="slide-out-left" class="h-full w-full flex-col flex justify-center items-center">
+    <!-- Brand -->
+    <div class="flex items-center gap-2 font-display font-bold text-xl text-[#212B3A] mb-10">
+      <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6" />
+        <path d="M7 10l2.5 2L7 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M12.5 14h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Console</span>
+    </div>
 
-  <!-- Card -->
-  <div class="w-[559px] max-w-full bg-white border border-gray-300 rounded-xl p-8 box-border">
-    <!-- Title + description -->
-    <h1 class="font-display font-bold text-[26px] text-gray-900 mb-2.5">{{ title }}</h1>
-    <p class="text-[15px] leading-relaxed text-[#585F6C] mb-7">{{ description }}</p>
+    <!-- Card -->
+    <div class="w-[559px] max-w-full bg-white border border-gray-300 rounded-xl p-8 box-border">
+      <!-- Title + description -->
+      <h1 class="font-display font-bold text-[26px] text-gray-900 mb-2.5">{{ title }}</h1>
+      <p class="text-[15px] leading-relaxed text-[#585F6C] mb-7">{{ description }}</p>
 
-    <!-- Business name -->
-    <label class="block mb-5">
-      <span class="block font-jetbrains text-xs text-[#44474C] mb-2">Business Name</span>
-      <input
-        type="text"
-        placeholder="Acme Corp"
-        [(ngModel)]="businessName"
-        name="businessName"
-        class="w-full h-11 border border-gray-300 rounded px-3.5 text-[15px] text-gray-900
-               placeholder:text-[#C0C7D6] outline-none transition-colors
-               focus:border-[#212B3A]"
-      />
-    </label>
+      <!-- Business name -->
+      <label class="block mb-5">
+        <span class="block font-jetbrains text-xs text-[#44474C] mb-2">Business Name</span>
+        <input
+          type="text"
+          placeholder="Acme Corp"
+          [(ngModel)]="businessName"
+          name="businessName"
+          class="w-full h-11 border border-gray-300 rounded px-3.5 text-[15px] text-gray-900
+                placeholder:text-[#C0C7D6] outline-none transition-colors
+                focus:border-[#212B3A]"
+        />
+      </label>
 
-    <!-- Industry -->
-    <label class="block mb-5">
-      <span class="block font-jetbrains text-xs text-[#44474C] mb-2">Industry</span>
-      <div class="relative">
-        <select
-          [(ngModel)]="industry"
-          name="industry"
-          class="w-full h-11 border border-gray-300 rounded pl-3.5 pr-10 text-[15px] text-gray-900
-                 bg-transparent appearance-none outline-none cursor-pointer transition-colors
-                 focus:border-[#212B3A]"
-        >
-          <option value="" disabled selected>Select an industry…</option>
-          <option *ngFor="let ind of industries" [value]="ind">{{ ind }}</option>
-        </select>
-        <svg
-          class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
-          viewBox="0 0 20 20"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+      <!-- Industry -->
+      <label class="block mb-5">
+        <span class="block font-jetbrains text-xs text-[#44474C] mb-2">Industry</span>
+        <div class="relative">
+          <select
+            [(ngModel)]="industry"
+            name="industry"
+            class="w-full h-11 border border-gray-300 rounded pl-3.5 pr-10 text-[15px] text-gray-900
+                  bg-transparent appearance-none outline-none cursor-pointer transition-colors
+                  focus:border-[#212B3A]"
+          >
+            <option value="" disabled selected>Select an industry…</option>
+            <option *ngFor="let ind of industries" [value]="ind">{{ ind }}</option>
+          </select>
+          <svg
+            class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </label>
+
+      <!-- Team size -->
+      <div class="mb-5">
+        <span class="block font-jetbrains text-xs text-[#44474C] mb-2">Team Size</span>
+        <div class="flex gap-3">
+          <button
+            type="button"
+            *ngFor="let option of teamSizeOptions"
+            (click)="selectTeamSize(option.id)"
+            class="flex-1 h-11 border rounded font-jetbrains text-sm cursor-pointer transition-colors"
+            [ngClass]="
+              selectedTeamSize === option.id
+                ? 'border-[#212B3A] bg-gray-100 text-gray-900 font-semibold'
+                : 'border-gray-300 text-[#44474C] hover:border-gray-400'
+            "
+          >
+            {{ option.label }}
+          </button>
+        </div>
       </div>
-    </label>
 
-    <!-- Team size -->
-    <div class="mb-5">
-      <span class="block font-jetbrains text-xs text-[#44474C] mb-2">Team Size</span>
-      <div class="flex gap-3">
+      <!-- Footer -->
+      <div class="flex justify-end border-t border-gray-200 mt-7 pt-5">
         <button
           type="button"
-          *ngFor="let option of teamSizeOptions"
-          (click)="selectTeamSize(option.id)"
-          class="flex-1 h-11 border rounded font-jetbrains text-sm cursor-pointer transition-colors"
-          [ngClass]="
-            selectedTeamSize === option.id
-              ? 'border-[#212B3A] bg-gray-100 text-gray-900 font-semibold'
-              : 'border-gray-300 text-[#44474C] hover:border-gray-400'
-          "
+          [disabled]="!canContinue"
+          (click)="onContinue()"
+          class="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg font-jetbrains text-sm font-semibold
+                bg-[#212B3A] text-white transition-colors
+                hover:enabled:bg-[#16202D] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {{ option.label }}
+          {{ButtonState()}}
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </button>
       </div>
     </div>
-
-    <!-- Footer -->
-    <div class="flex justify-end border-t border-gray-200 mt-7 pt-5">
-      <button
-        type="button"
-        [disabled]="!canContinue"
-        (click)="onContinue()"
-        class="inline-flex items-center gap-1.5 h-10 px-5 rounded-lg font-jetbrains text-sm font-semibold
-               bg-[#212B3A] text-white transition-colors
-               hover:enabled:bg-[#16202D] disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        Continue
-        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-    </div>
-  </div>
+  </section>
+  }
 </div>
