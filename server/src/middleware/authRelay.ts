@@ -1,8 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
 
-export function authRelay(req: Request, res: Response, next: NextFunction) {
-  const token = req.cookies?.tenant_jwt;
-  //JWT is Packaged into authorization header 
-  if (token) req.headers['authorization'] = `Bearer ${token}`;
+
+export function AuthRequired(req: Request, res: Response, next: NextFunction) {
+  if (!req.session.jwt) return res.status(401).json({ error: 'Not authenticated' });
+  req.headers.authorization = `Bearer ${req.session.jwt}`;
   next();
 }
+
