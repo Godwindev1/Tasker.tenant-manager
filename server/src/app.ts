@@ -6,6 +6,9 @@ import { AuthRequired } from './middleware/authRelay';
 import { errorHandler } from './middleware/errorHandler';
 import tenantRegister from './routes/tenant-register'
 import login from './routes/login'
+import GoogleLogin from './routes/google-login'
+import Googlesetup from './routes/google-setup'
+import ExchangeCode from './routes/google-exchange-code'
 import morgan from 'morgan';
 import { sessionMiddleware } from './middleware/SessionConfig';
 
@@ -18,6 +21,9 @@ app.use(sessionMiddleware);
 
 app.use('/api/tenant/register', tenantRegister);
 app.use('/api/tenant/login', login);
+app.use('/api/tenant/google', GoogleLogin);
+app.use('/api/tenant/setup', Googlesetup);
+app.use('/api/tenant/exchange-code', ExchangeCode)
 //app.use('/api/auth', authRoutes);
 app.use('/api/keys', AuthRequired, () => {} );
 //app.use('/api/settings', settingsRoutes);
