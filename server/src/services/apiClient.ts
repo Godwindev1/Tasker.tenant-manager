@@ -8,4 +8,7 @@ export const apiClient = axios.create({
   httpsAgent: new https.Agent({
     rejectUnauthorized: process.env.NODE_ENV === 'production', // only enforce in prod
   }),
+  maxRedirects: 0, // Stops Axios from following the 302 redirect
+  validateStatus: (status) => status >= 200 && status < 400 // Prevents 302 from throwing an error
+
 });
