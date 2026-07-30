@@ -68,8 +68,9 @@ export class OnboardingComponent {
     if (!this.canContinue) {
       return;
     }
-
-    this.ButtonState.update((value) => value = "Registering..." );
+    
+    this.ButtonState.set("Registering...");
+    delay(600);
     this.setIsLeaving(true);
 
     of(null).pipe(

@@ -13,8 +13,16 @@ export class AuthService {
         email: email,
         password: password 
       }
-)
-   }
+      )
+  }
+
+  Login(email: string, password: string)
+  {
+    return this.http.post("http://localhost:4000/api/tenant/login", {
+        email: email,
+        password: password 
+      }); 
+    }
   
    googleLogin() {
      /* TODO: wire to BFF /api/auth/google */

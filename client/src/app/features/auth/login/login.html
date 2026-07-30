@@ -1,0 +1,154 @@
+<!--
+  Layout measurements below are taken directly from the source SVG (1280x1024 canvas):
+  - Card:            x=420 y=229 w=440 h=566  -> rounded-lg (rx=8), border #D1D5DB
+  - Logo mark:       48x48, rx=8, offset 25px from card top, centered horizontally
+  - Google button:   x=445.5 y=394.5 w=389 h=49  -> rx=7.5
+  - Divider "or":    y≈477.5
+  - Email input:     x=445.5 y=540.5 w=389 h=33  -> rx=7.5
+  - Access Key input:x=445.5 y=618.5 w=389 h=33  -> rx=7.5
+  - Authenticate btn:x=445  y=668   w=390 h=50  -> rx=8, fill #212B3A
+  Horizontal card padding = (440 - 389) / 2 = 25.5px ≈ 25px, applied as px-[25px] below.
+-->
+
+<div class="min-h-screen w-full flex items-center justify-center bg-[#F3F4F6] p-6">
+
+  <div
+    class="tenant-card slide-in-left w-[440px] max-w-full bg-white border border-gray-300 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.05)] px-[25px] pt-[25px] pb-[27px]"
+  >
+
+    <!-- Logo mark + heading -->
+    <div class="flex flex-col items-center">
+
+      <!-- Icon box: 48x48, rx=8, fill #212B3A -->
+      <div class="w-12 h-12 rounded-[8px] bg-[#212B3A] flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="0" y="0" width="8" height="8" rx="1" fill="white" />
+          <rect x="10" y="0" width="8" height="8" rx="1" fill="white" />
+          <rect x="0" y="10" width="8" height="8" rx="1" fill="white" />
+          <rect x="10" y="10" width="8" height="8" rx="1" fill="white" />
+        </svg>
+      </div>
+
+      <!-- Title: gap icon->title ≈ 22px -->
+      <h1 class="mt-[22px] text-[22px] leading-none font-semibold text-[#212B3A]">
+        Tenant Manager
+      </h1>
+
+      <!-- Subtitle: gap title->subtitle ≈ 14px -->
+      <p class="mt-[14px] text-sm text-[#585F6C]">
+        Operator Console Access
+      </p>
+    </div>
+
+    <!-- Continue with Google: gap subtitle->button ≈ 29px, button h=49, rx=7.5 -->
+    <button
+      type="button"
+      (click)="onGoogleAuth()"
+      class="hover:cursor-pointer mt-[29px] w-full h-[49px] rounded-[7.5px] border border-gray-300 flex items-center justify-center gap-3 text-[15px] font-medium text-gray-900 hover:bg-gray-50 active:bg-gray-100 transition-colors"
+    >
+      <svg width="18" height="18" viewBox="0 0 18 18">
+        <path
+          d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.87 2.7-6.62Z"
+          fill="#4285F4"
+        />
+        <path
+          d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.81.54-1.85.87-3.06.87-2.35 0-4.34-1.59-5.05-3.72H.98v2.33A9 9 0 0 0 9 18Z"
+          fill="#34A853"
+        />
+        <path
+          d="M3.95 10.71a5.4 5.4 0 0 1 0-3.42V4.96H.98a9 9 0 0 0 0 8.08l2.97-2.33Z"
+          fill="#FBBC05"
+        />
+        <path
+          d="M9 3.58c1.32 0 2.5.46 3.44 1.35l2.58-2.58A9 9 0 0 0 .98 4.96l2.97 2.33C4.66 5.17 6.65 3.58 9 3.58Z"
+          fill="#EA4335"
+        />
+      </svg>
+      Continue with Google
+    </button>
+
+    <!-- Divider: gap button->divider ≈ 24px -->
+    <div class="mt-[24px] flex items-center gap-3">
+      <div class="flex-1 h-px bg-gray-300"></div>
+      <span class="text-xs text-gray-500">or</span>
+      <div class="flex-1 h-px bg-gray-300"></div>
+    </div>
+
+    <!-- Operator Email: gap divider->label ≈ 24px, label->input ≈ 13px, input h=33 -->
+     <form [formGroup]="Loginform">
+    <div class="mt-[24px]">
+      <label for="operatorEmail" class=" form-label block text-[13px] font-mono font-medium text-gray-900 mb-[13px]">
+        Operator Email
+      </label>
+      <div class="relative">
+        <svg
+          class="pointer-events-none absolute left-[13px] top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+          viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+        >
+          <rect x="2.5" y="4.5" width="15" height="11" rx="1.5" />
+          <path d="M3 5.5 10 11l7-5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <input
+          id="operatorEmail"
+          type="email"
+          name="operatorEmail"
+          formControlName="email"
+          placeholder="operator@tenant.com"
+          class="w-full h-[33px] pl-[38px] form-input pr-3 rounded-[7.5px] border border-gray-300 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#212B3A]/20 focus:border-[#212B3A]/40"
+        />
+
+         @if(f.email.invalid && (f.email.dirty || f.email.touched)) {
+              <div class="error-list form-group">
+                @if (f.email.hasError('email')) { <p>Not a valid email.</p> }
+              </div>
+            }
+      </div>
+    </div>
+
+    <!-- Access Key: gap email input->label ≈ 32px, label->input ≈ 13px, input h=33 -->
+    <div class="mt-[32px]">
+      <div class="flex items-center justify-between mb-[13px]">
+        <label for="accessKey" class="text-[13px] font-mono font-medium text-gray-900">
+          Access Key
+        </label>
+        <a href="#" class="text-[13px] text-gray-900 hover:underline">
+          Forgot password?
+        </a>
+      </div>
+      <div class="relative">
+        <svg
+          class="pointer-events-none absolute left-[13px] top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+          viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+        >
+          <rect x="4" y="9" width="12" height="8" rx="1.5" />
+          <path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" stroke-linecap="round" />
+        </svg>
+        <input
+          id="accessKey"
+          [type]="showPassword ? 'text' : 'password'"
+          name="accessKey"
+          formControlName="accessKey"
+          placeholder="••••••••"
+          class="w-full h-[33px] pl-[38px] pr-3 rounded-[7.5px] border border-gray-300 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#212B3A]/20 focus:border-[#212B3A]/40"
+        />
+      </div>
+    </div>
+
+    <!-- Authenticate: gap input->button ≈ 17px, button h=50, rx=8, fill #212B3A -->
+    <button
+      type="button"
+      (click)="onAuthenticate()"
+      class="hover:cursor-pointer mt-[17px] w-full h-[50px] rounded-[8px] bg-[#212B3A] text-white text-[15px] font-medium hover:bg-[#2c3648] active:bg-[#1a212c] transition-colors"
+    >
+      Authenticate
+    </button>
+    </form>
+
+    <!-- Footer: gap button->footer ≈ 27px -->
+    <p class="mt-[27px] text-center text-[13px] text-gray-600">
+      Need to provision a new tenant?
+      <a href="#" class="text-gray-900 font-medium hover:underline">Contact Support</a>
+    </p>
+
+  </div>
+</div>

@@ -18,7 +18,7 @@
       </div>
 
       <div class="w-full h-auto flex flex-col justify-center items-center ">
-        <h1 class="text-xl font-semibold text-gray-950 mb-1 font-jetbrains">Tenant Manager</h1>
+        <h1 class="text-xl font-semibold text-gray-950 mb-1 font-mono">Tenant Manager</h1>
         <p class="text-sm text-gray-500 mb-6 font-inter">Create your operator Tenant account</p>
       </div>
 
@@ -32,7 +32,7 @@
           <path d="M4.87 11.77a5.5 5.5 0 010-3.54V5.86H1.82a9.17 9.17 0 000 8.28l3.05-2.37z" fill="#FBBC05"/>
           <path d="M10 4.65c1.35 0 2.55.47 3.5 1.38l2.63-2.63A8.67 8.67 0 0010 .83a9.17 9.17 0 00-8.18 5.03l3.05 2.37C5.6 6.26 7.62 4.65 10 4.65z" fill="#EA4335"/>
         </svg>
-        <span class="text-sm text-gray-950 font-jetbrains font-medium">Continue with Google</span>
+        <span class="text-sm text-gray-950 font-mono font-medium">Continue with Google</span>
       </button>
 
       <div class="flex items-center gap-3 mb-5">
@@ -114,7 +114,11 @@
           {{ loading ? 'Creating account…' : 'Create account' }}
         </button>
       </form>
-    </div>
+      <span class="mt-[27px] text-center text-[13px] text-gray-600 w-full flex-col justify-center items-center">
+        Already have an account?
+        <a routerLink="/auth/login" class="text-gray-900 font-medium hover:underline">Login</a>
+      </span>
+      </div>
   </div>
 }
 </div>

@@ -1,0 +1,20 @@
+/*
+  Snappy "slide in from the left" entrance for the card.
+  - Starts off-screen-ish to the left and slightly faded
+  - Uses an overshoot easing curve for a crisp, snappy feel
+  - `both` keeps the pre/post animation styles applied (no flash before/after)
+*/
+
+
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .slide-in-left {
+    animation: none;
+  }
+}
+
+/* Optional: subtle lift on the card so it doesn't feel flat against the bg */
+.tenant-card {
+  will-change: transform, opacity;
+}
