@@ -28,7 +28,16 @@ export class TenantLoginComponent {
 
   onGoogleAuth(): void {
     // Wire this up to your OAuth flow
-    console.log('Continue with Google clicked');
+    this.authservice.googleLogin().subscribe(
+      {
+        next: (res: { url: string }) => {
+          console.log('Redirecting user to Google...', res.url);
+          // Force the browser to navigate to the Google login screen
+          window.location.href = res.url;   
+        },
+        error: (err) => console.log('Error', err)
+      }
+    );
   }
 
   onAuthenticate(): void {

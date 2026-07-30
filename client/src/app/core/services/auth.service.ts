@@ -2,6 +2,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
+interface LoginRedirectResponse {
+  url: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   constructor(private http: HttpClient) {}
@@ -25,6 +29,6 @@ export class AuthService {
     }
   
    googleLogin() {
-     /* TODO: wire to BFF /api/auth/google */
+    return this.http.get<LoginRedirectResponse>("http://localhost:4000/api/tenant/google"); 
    }
 }

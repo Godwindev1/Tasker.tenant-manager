@@ -9,5 +9,9 @@ export const routes: Routes = [
   { path: 'auth/onboard', component: OnboardingComponent },
   { path: 'auth/onboard-success', component: SuccessComponent },
   { path: 'auth/login', component: TenantLoginComponent },
+  //call back routes for google login
+  { path: 'auth/google-auth', redirectTo: 'auth/ExchangeCode' }, //will need new Page for exchange code
+  { path: 'auth/google-setup', component: OnboardingComponent }, //will need new component for Google Based Onboarding 
+
   { path: '', redirectTo: 'auth/signup', pathMatch: 'full' }
 ];
