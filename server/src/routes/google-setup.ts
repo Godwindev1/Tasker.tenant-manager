@@ -8,11 +8,8 @@ interface SetupInfo
     BusinessName: string;
 }
 
-class LoginSuccessResponse {
-    token: string | null = null;
-}
+const frontend_login_route = process.env.frontend_login_route;
 
-type ExchangeCodeResponse = any | LoginSuccessResponse;
 
 const router = Router();
 
@@ -24,17 +21,9 @@ router.post("/", async (req, res, next ) => {
         return res.status(500).json({ success: false, message: 'Session is not initialized' });
     }
     
-    const { data } = await apiClient.post<ExchangeCodeResponse>('/api/tenant/google-setup', req.body);
-
-    if(data.token != null)
-    {
-        req.session.jwt = data.token;
-        res.json({success: true});
-    }
-    else
-    {
-        res.json({success: false});
-    }
+    const response  = await apiClient.post('/api/tenant/google-setup', req.body);
+    
+    res.redirect(frontend_login_route ?? "");
 
   } catch (err) { next(err); }
 

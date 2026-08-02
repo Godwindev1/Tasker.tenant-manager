@@ -6,11 +6,13 @@ interface LoginRedirectResponse {
   url: string;
 }
 
+//TODO:  PATHS SHOULD BE PULLED FROM SOME SORT OF CONFIG NOT HARD CODED NOT DONE AS OF August 2nd 2026
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   constructor(private http: HttpClient) {}
 
-  register(email: string, password: string, BusinessName: string, tenantName: string) {
+  register(email: string, password: string, BusinessName: string, tenantName: string, teamsize: string | null = null) {
       return this.http.post("http://localhost:4000/api/tenant/register", {
         tenantName: tenantName,
         businessName: BusinessName,
@@ -30,5 +32,24 @@ export class AuthService {
   
    googleLogin() {
     return this.http.get<LoginRedirectResponse>("http://localhost:4000/api/tenant/google"); 
+   }
+
+   exchangeCode(code: string)
+   {
+    return this.http.post("http://localhost:4000/api/tenant/exchange-code", {
+      code: code
+    });
+   }
+
+   //TODO BETWEEN THIS AND    register(email: string, password: string, BusinessName: string, tenantName: string, teamsize: string | null = null) 
+   //They Both hit the same Tenant management backend there is currently an confusion in what data is collected tenantname, businessname etc 
+   // this are all dummy data right now in future the required tenant data will be clarified and this routes, the backend, BFF and onboarding UI (plus google onboarding UI ) 
+   //will accurately reflect this 
+   completeGoogleSetup(businessName:string, industry: string, teamSize: string)
+   {
+    return this.http.post("http://localhost:4000/api/tenant/googl-setup", {
+      tenantName: businessName,
+      businessName: businessName,
+    });
    }
 }

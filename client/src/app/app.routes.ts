@@ -3,6 +3,9 @@ import { SignupComponent } from './features/auth/signup/signup.component';
 import { OnboardingComponent } from './features/auth/onboarding/start/onboarding.component';
 import { SuccessComponent } from './features/auth/onboarding/success/success';
 import { TenantLoginComponent } from './features/auth/login/login';
+import { ExchangeCodeComponent } from './features/auth/exchange-code/exchange-code';
+import { Dummy } from './features/auth/dummy/dummy';
+import { GoogleSetupComponent } from './features/auth/onboarding/google-tenant-onboarding-start/google-tenant-onboarding-start';
 
 export const routes: Routes = [
   { path: 'auth/signup', component: SignupComponent },
@@ -10,8 +13,10 @@ export const routes: Routes = [
   { path: 'auth/onboard-success', component: SuccessComponent },
   { path: 'auth/login', component: TenantLoginComponent },
   //call back routes for google login
-  { path: 'auth/google-auth', redirectTo: 'auth/ExchangeCode' }, //will need new Page for exchange code
-  { path: 'auth/google-setup', component: OnboardingComponent }, //will need new component for Google Based Onboarding 
+  { path: 'auth/exchange-code', component: ExchangeCodeComponent },
+  { path: 'auth/google-setup', component: GoogleSetupComponent }, 
+
+  { path: 'dummy', component: Dummy },  
 
   { path: '', redirectTo: 'auth/signup', pathMatch: 'full' }
 ];

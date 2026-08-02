@@ -2,6 +2,7 @@
 import { Router } from "express";
 import { apiClient } from "../services/apiclient";
 
+//TODO: INPUT VALIDATION FOR ALL ROUTES WITH ZOD not implemented As of august 2nd 2026
 interface ExchangeCodeDto
 {
     code: string;

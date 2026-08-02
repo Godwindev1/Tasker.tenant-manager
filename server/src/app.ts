@@ -22,7 +22,7 @@ app.use(sessionMiddleware);
 app.use('/api/tenant/register', tenantRegister);
 app.use('/api/tenant/login', login);
 app.use('/api/tenant/google', GoogleLogin);
-app.use('/api/tenant/setup', Googlesetup);
+app.use('/api/tenant/googl-setup', Googlesetup);
 app.use('/api/tenant/exchange-code', ExchangeCode)
 //app.use('/api/auth', authRoutes);
 app.use('/api/keys', AuthRequired, () => {} );
