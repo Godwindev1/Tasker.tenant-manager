@@ -4,6 +4,8 @@ import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { AuthService } from '../../../core/services/auth.service';
 import { Router } from '@angular/router';
 
+
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -35,7 +37,16 @@ export class TenantLoginComponent {
   onAuthenticate(): void {
     this.authservice.Login(this.Loginform.controls.email.value ?? '', this.f.accessKey.value ?? '')
     .subscribe({
-        next: (res) => this.router.navigate(['dummy']),
+        next: (res) => { 
+          if ('requires2FA' in res) {
+            // res is narrowed to Requires2FAResponse here
+            this.router.navigate(['auth/2FA'], { 
+               queryParams: { email: res.email} 
+            });
+          } else {
+            this.router.navigate(['dashboard/api-keys']);
+          }
+        },
         error: (err) => console.error('login failed', err),
     });
   }

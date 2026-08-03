@@ -45,8 +45,7 @@ router.post("/", async (req, res, next ) => {
 
     if("requires2FA" in data)
     {
-        req.session.pending2FAemail = data.email;
-        res.json({success: false, requires2FA:  true, })
+        res.json({success: false, requires2FA:  true, email: data.email })
     }
     else
     {

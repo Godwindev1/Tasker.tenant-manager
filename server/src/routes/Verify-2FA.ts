@@ -6,20 +6,33 @@ import { HMACsign, timestampHeaderName, signatureHeaderName } from "../services/
 
 const router = Router();
 
+interface LoginSuccessResponse {
+    token: string;
+}
+
+interface statusresponse
+{
+    [code: string]: any
+}
+
+type VerificationResponse = LoginSuccessResponse | statusresponse; 
+
 router.post("/", async (req, res, next ) => {
 
     console.log(`Path:${apiClient.defaults.baseURL}`);
     const hmac = HMACsign('/api/tenant/verify-2fa', JSON.stringify(req.body));
     
     try {
-    const { data } = await apiClient.post('/api/tenant/verify-2fa', req.body, {
+    const { data } = await apiClient.post<VerificationResponse>('/api/tenant/verify-2fa', req.body, {
       headers: { 
         [timestampHeaderName]: hmac.timestamp,
         [signatureHeaderName]: hmac.signature
       },
     
     });
-    res.json(data);
+
+    req.session.jwt = data.token;
+    res.json({ success: true });
   } catch (err) { next(err); }
 
 });

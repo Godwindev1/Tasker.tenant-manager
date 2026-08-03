@@ -1,6 +1,8 @@
-import { Component, ElementRef, QueryList, ViewChildren, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import { Component, ElementRef, QueryList, ViewChildren, Output, EventEmitter, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../core/services/auth.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'two-factor-auth',
@@ -10,9 +12,6 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./two-factor.css']
 })
 export class TwoFactorAuthComponent implements OnInit, OnDestroy {
-  @Output() verify = new EventEmitter<string>();
-  @Output() backToLogin = new EventEmitter<void>();
-
   otpForm: FormGroup;
   resendCountdown = 30;
   canResend = false;
@@ -20,6 +19,9 @@ export class TwoFactorAuthComponent implements OnInit, OnDestroy {
 
   @ViewChildren('otpInput') otpInputs!: QueryList<ElementRef<HTMLInputElement>>;
 
+  private authservice = inject(AuthService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
   constructor(private fb: FormBuilder) {
     this.otpForm = this.fb.group({
       digits: this.fb.array(
@@ -111,7 +113,13 @@ export class TwoFactorAuthComponent implements OnInit, OnDestroy {
   checkAndEmitSubmit(): void {
     if (this.otpForm.valid) {
       const code = this.digitsArray.value.join('');
-      this.verify.emit(code);
+      this.authservice.Verify2FA(this.route.snapshot.queryParamMap.get('email') ?? "", code)
+      .subscribe({
+        next: (res) => { 
+           this.router.navigate(['dashboard/api-keys']);
+        },
+        error: (err) => console.error('login failed', err),
+      });
     }
   }
 
