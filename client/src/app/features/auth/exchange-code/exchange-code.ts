@@ -26,7 +26,7 @@ export class ExchangeCodeComponent {
     this.authService.exchangeCode(code).subscribe({
       next: (res) => {
         //this.router.navigate(['/dashboard']); -> expected when the page is ready 
-        this.router.navigate(['/dummy']);
+        this.router.navigate(['dummy']);
       },
       error: () => this.router.navigate(['/auth/login'], { queryParams: { error: 'exchange_failed' } })
     });

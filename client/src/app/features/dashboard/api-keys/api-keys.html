@@ -1,0 +1,97 @@
+    <div class="mx-auto max-w-[900px] px-8 py-10">
+      <h1 class="text-3xl font-bold text-[#212B3A]">API Keys</h1>
+      <p class="mt-2 text-[15px] text-[#44474C]">
+        Manage secret keys to authenticate your developer integrations with the Tenant API.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-4">
+        @for (key of keys; track key.name; let i = $index) {
+          <article
+            class="key-card fade-in-up rounded-xl border border-[#D1D5DB] bg-white px-6 pt-6 pb-5 transition-shadow duration-200 ease-out hover:shadow-[0_4px_16px_-4px_rgba(33,43,58,0.1)]"
+            [class.opacity-60]="key.status === 'revoked'"
+            [style.animation-delay.ms]="i * 60"
+          >
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-4">
+                <div
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg"
+                  [class]="key.status === 'revoked' ? 'bg-[#212B3A]/[0.04] text-[#585F6C]' : 'bg-[#212B3A]/5 text-[#212B3A]'"
+                >
+                  @if (key.status === 'revoked') {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 3l18 18M15 9l-2 2m-3.5 3.5a4 4 0 105-5" stroke-linecap="round"/>
+                    </svg>
+                  } @else {
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="8" cy="15" r="4"/>
+                      <path d="M11 12l7-7M15 4l3 3M12.5 6.5l3 3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  }
+                </div>
+                <div>
+                  <h2
+                    class="text-lg font-semibold"
+                    [class]="key.status === 'revoked' ? 'text-[#585F6C] line-through' : 'text-[#212B3A]'"
+                  >
+                    {{ key.name }}
+                  </h2>
+                  <div class="mt-0.5 flex items-center gap-1.5 font-mono text-[13px] text-[#585F6C]">
+                    {{ key.maskedKey }}
+                    <button type="button" aria-label="Copy key" class="text-[#585F6C] transition-colors hover:text-[#212B3A]">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="12" height="12" rx="2"/>
+                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <span
+                class="flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium"
+                [class]="statusStyle(key.status).bg + ' ' + statusStyle(key.status).border"
+                [style.color]="statusStyle(key.status).text"
+              >
+                <span
+                  class="h-1.5 w-1.5 rounded-full"
+                  [class]="statusStyle(key.status).dot"
+                  [class.live-pulse]="key.status === 'live'"
+                ></span>
+                {{ statusStyle(key.status).label }}
+              </span>
+            </div>
+
+            <hr class="my-4 border-[#D1D5DB]" />
+
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] text-[#585F6C]">
+              <span>Created {{ key.created }}</span>
+              @if (key.status === 'revoked') {
+                <span>Revoked {{ key.revokedOn }}</span>
+              } @else {
+                <span [class.font-semibold]="key.expiresUrgent" [style.color]="key.expiresUrgent ? '#F59E0B' : null">
+                  Expires {{ key.expires }}
+                </span>
+                <span>Last used {{ key.lastUsed }}</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Scaffolded callout: advanced scoping isn't live yet, see design plan §5 -->
+      <div class="mt-6 rounded-2xl border-2 border-dashed border-[#D1D5DB]/60 bg-[#212B3A]/[0.03] px-8 py-12 text-center">
+        <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#212B3A]/10 text-[#212B3A]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.1 9a3 3 0 015.8 1c0 2-3 2-3 4M12 17h.01" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="mt-4 text-lg font-semibold text-[#212B3A]">Need a specialized scope?</h3>
+        <p class="mx-auto mt-2 max-w-md text-[15px] text-[#44474C]">
+          You can create granular API keys with restricted permissions for specific microservices in the advanced security panel.
+        </p>
+        <a href="#" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#212B3A] transition-transform hover:translate-x-0.5">
+          Go to Security Settings →
+        </a>
+      </div>
+    </div>

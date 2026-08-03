@@ -6,6 +6,8 @@ import { TenantLoginComponent } from './features/auth/login/login';
 import { ExchangeCodeComponent } from './features/auth/exchange-code/exchange-code';
 import { Dummy } from './features/auth/dummy/dummy';
 import { GoogleSetupComponent } from './features/auth/onboarding/google-tenant-onboarding-start/google-tenant-onboarding-start';
+import { ShellLayoutComponent } from './features/dashboard/dashboard-layout';
+import { ApiKeysComponent } from './features/dashboard/api-keys/api-keys';
 
 export const routes: Routes = [
   { path: 'auth/signup', component: SignupComponent },
@@ -15,6 +17,12 @@ export const routes: Routes = [
   //call back routes for google login
   { path: 'auth/exchange-code', component: ExchangeCodeComponent },
   { path: 'auth/google-setup', component: GoogleSetupComponent }, 
+
+  {
+    path: 'dashboard',
+    component: ShellLayoutComponent,
+    children: [{ path: 'api-keys', component: ApiKeysComponent }],
+  },
 
   { path: 'dummy', component: Dummy },  
 
