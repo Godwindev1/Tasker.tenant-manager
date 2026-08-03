@@ -10,6 +10,8 @@ import { ShellLayoutComponent } from './features/dashboard/dashboard-layout';
 import { ApiKeysComponent } from './features/dashboard/api-keys/api-keys';
 import { PasswordResetRequestComponent } from './features/auth/password-reset/request/request';
 import { PasswordResetConfirmComponent } from './features/auth/password-reset/confirm/confirm';
+import { TwoFactorAuthComponent } from './features/auth/2FA/two-factor';
+import { EmailVerificationComponent } from './features/auth/email-verification/email-verification';
 
 export const routes: Routes = [
   { path: 'auth/signup', component: SignupComponent },
@@ -21,6 +23,8 @@ export const routes: Routes = [
   { path: 'auth/google-setup', component: GoogleSetupComponent }, 
   { path: 'auth/forgot-password', component: PasswordResetRequestComponent },
   { path: 'auth/confirm-reset', component: PasswordResetConfirmComponent },
+  { path: 'auth/2FA', component: TwoFactorAuthComponent },
+  { path: 'auth/email-verification', component: EmailVerificationComponent },
 
   {
     path: 'dashboard',

@@ -1,0 +1,123 @@
+<div class="min-h-screen w-full flex items-center justify-center bg-[#F3F4F6] p-6">
+  
+  <div
+    class="tenant-card slide-in-right w-[440px] max-w-full bg-white border border-gray-300 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.05)] px-[25px] pt-[25px] pb-[27px] transition-all duration-300"
+  >
+    <!-- Header with Back Trigger & Mail Badge -->
+    <div class="relative flex flex-col items-center">
+      
+      <!-- Back to Login Navigation -->
+      <button 
+        type="button" 
+        (click)="backToLogin.emit()" 
+        class="absolute left-0 top-1 text-gray-400 hover:text-[#212B3A] transition-colors p-1 -ml-1 rounded-md focus:outline-none focus:ring-2 focus:ring-[#212B3A]/20"
+        aria-label="Back to login"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Icon box: 48x48, rx=8, fill #212B3A with pulse accent ring -->
+      <div class="relative w-12 h-12 rounded-[8px] bg-[#212B3A] flex items-center justify-center shadow-sm">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="2.5" y="4.5" width="15" height="11" rx="1.5" />
+          <path d="M3 5.5 10 11l7-5.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="absolute -top-1 -right-1 flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+        </span>
+      </div>
+
+      <!-- Title: gap icon->title = 22px -->
+      <h1 class="mt-[22px] text-[22px] leading-none font-semibold text-[#212B3A]">
+        Verify Your Email
+      </h1>
+
+      <!-- Subtitle & Email Target: gap title->subtitle = 14px -->
+      <p class="mt-[14px] text-sm text-[#585F6C] text-center leading-relaxed">
+        We sent a 6-digit confirmation code to:
+      </p>
+      
+      <!-- Targeted Email Badge -->
+      <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-gray-100 border border-gray-200 rounded-full text-[13px] font-mono text-[#212B3A]">
+        <svg class="w-3.5 h-3.5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span class="font-medium truncate max-w-[220px]">{{ userEmail }}</span>
+      </div>
+    </div>
+
+    <!-- Verification Code Form -->
+    <form [formGroup]="verificationForm" class="mt-[29px]">
+      
+      <div class="flex items-center justify-between mb-[13px]">
+        <label class="text-[13px] font-mono font-medium text-gray-900">
+          Verification Code
+        </label>
+        <span class="text-[11px] font-mono text-gray-400">Expires in 10m</span>
+      </div>
+
+      <!-- 6 Auto-Advancing Digit Inputs -->
+      <div class="flex items-center justify-between gap-2" formArrayName="digits">
+        @for (control of digitsArray.controls; track $index) {
+          <input
+            #codeInput
+            type="text"
+            inputmode="numeric"
+            maxLength="1"
+            [formControlName]="$index"
+            (input)="onInput($event, $index)"
+            (keydown)="onKeyDown($event, $index)"
+            (paste)="onPaste($event)"
+            class="code-digit-input w-[52px] h-[52px] text-center text-lg font-mono font-semibold text-[#212B3A] bg-white rounded-[7.5px] border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#212B3A]/20 focus:border-[#212B3A] transition-all duration-150"
+            [class.border-[#212B3A]]="digitsArray.at($index).value"
+          />
+        }
+      </div>
+
+      <!-- Action Button: h=50, rx=8, fill #212B3A -->
+      <button
+        type="button"
+        (click)="checkAndEmitSubmit()"
+        [disabled]="verificationForm.invalid"
+        class="hover:cursor-pointer mt-[24px] w-full h-[50px] rounded-[8px] bg-[#212B3A] text-white text-[15px] font-medium hover:bg-[#2c3648] active:bg-[#1a212c] disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
+      >
+        Confirm Email
+      </button>
+    </form>
+
+    <!-- Resend & Support Footer -->
+    <div class="mt-[24px] flex flex-col items-center gap-3">
+      <div class="text-[13px] text-[#585F6C]">
+        Didn't receive an email?
+        @if (canResend) {
+          <button
+            type="button"
+            (click)="onResendEmail()"
+            [disabled]="isSending"
+            class="ml-1 text-[#212B3A] font-medium hover:underline focus:outline-none inline-flex items-center gap-1"
+          >
+            @if (isSending) {
+              <span class="inline-block animate-spin rounded-full h-3 w-3 border-2 border-gray-400 border-t-[#212B3A]"></span>
+            }
+            Resend Email
+          </button>
+        } @else {
+          <span class="ml-1 text-gray-400 font-mono">
+            Resend in {{ resendCountdown }}s
+          </span>
+        }
+      </div>
+
+      <p class="mt-[12px] text-center text-[13px] text-gray-600 border-t border-gray-200 pt-[18px] w-full">
+        Wrong email address?
+        <button type="button" (click)="backToLogin.emit()" class="text-gray-900 font-medium hover:underline ml-1">
+          Update Operator Email
+        </button>
+      </p>
+    </div>
+
+  </div>
+</div>
