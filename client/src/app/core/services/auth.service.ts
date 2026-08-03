@@ -37,15 +37,15 @@ export class AuthService {
     return this.http.post<LoginResponse>("http://localhost:4000/api/tenant/login", {
         email: email,
         password: password 
-      }); 
-    }
+    }); 
+  }
   
 
    exchangeCode(code: string)
    {
-    return this.http.post("http://localhost:4000/api/tenant/exchange-code", {
-      code: code
-    });
+      return this.http.post("http://localhost:4000/api/tenant/exchange-code", {
+        code: code
+      });
    }
 
    //TODO BETWEEN THIS AND    register(email: string, password: string, BusinessName: string, tenantName: string, teamsize: string | null = null) 
@@ -54,17 +54,24 @@ export class AuthService {
    //will accurately reflect this 
    completeGoogleSetup(businessName:string, industry: string, teamSize: string)
    {
-    return this.http.post("http://localhost:4000/api/tenant/google-setup", {
-      tenantName: businessName,
-      businessName: businessName,
-    });
+      return this.http.post("http://localhost:4000/api/tenant/google-setup", {
+        tenantName: businessName,
+        businessName: businessName,
+      });
    }
 
    Verify2FA(Email:string, Code: string)
    {
-    return this.http.post("http://localhost:4000/api/tenant/Verify2FA", {
-      Email: Email,
-      Code: Code,
-    });
+      return this.http.post("http://localhost:4000/api/tenant/Verify2FA", {
+        Email: Email,
+        Code: Code,
+      });
+   }
+
+   Resend2FACode(Email: string)
+   {
+      return this.http.post("http://localhost:4000/api/tenant/Send2FA", {
+        email: Email,
+      });
    }
 }

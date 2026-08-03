@@ -12,7 +12,7 @@ router.post("/", async (req, res, next ) => {
     
     try {
     //remove body since enbdpoint does not need it 
-    const { data } = await apiClient.post('/api/tenant/Send-2fa', {
+    const { data } = await apiClient.post('/api/tenant/Send-2fa', req.body, {
       headers: { 
         [timestampHeaderName]: hmac.timestamp,
         [signatureHeaderName]: hmac.signature

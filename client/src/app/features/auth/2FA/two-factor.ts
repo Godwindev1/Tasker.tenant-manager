@@ -1,20 +1,21 @@
-import { Component, ElementRef, QueryList, ViewChildren, Output, EventEmitter, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, ElementRef, QueryList, ViewChildren, Output, EventEmitter, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'two-factor-auth',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './two-factor.html',
   styleUrls: ['./two-factor.css']
 })
 export class TwoFactorAuthComponent implements OnInit, OnDestroy {
   otpForm: FormGroup;
-  resendCountdown = 30;
-  canResend = false;
+  resendCountdown = signal(30);
+  canResend = signal(false);
+  
   private timerInterval: any;
 
   @ViewChildren('otpInput') otpInputs!: QueryList<ElementRef<HTMLInputElement>>;
@@ -43,14 +44,14 @@ export class TwoFactorAuthComponent implements OnInit, OnDestroy {
   }
 
   startResendTimer(): void {
-    this.canResend = false;
-    this.resendCountdown = 30;
+    this.canResend.set(false);
+    this.resendCountdown.set(30);
     this.clearTimer();
     this.timerInterval = setInterval(() => {
-      if (this.resendCountdown > 0) {
-        this.resendCountdown--;
+      if (this.resendCountdown() > 0) {
+        this.resendCountdown.update(v => v - 1);
       } else {
-        this.canResend = true;
+        this.canResend.set(true);
         this.clearTimer();
       }
     }, 1000);
@@ -126,6 +127,10 @@ export class TwoFactorAuthComponent implements OnInit, OnDestroy {
   onResendCode(): void {
     if (!this.canResend) return;
     this.startResendTimer();
-    // Emit resend event or call service
+    
+    this.authservice.Resend2FACode(this.route.snapshot.queryParamMap.get('email') ?? "").subscribe({ 
+      error: (err) => console.error('Resend 2FA failed', err)
+    });
+    
   }
 }
