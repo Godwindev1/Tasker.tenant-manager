@@ -2,9 +2,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-interface LoginRedirectResponse {
-  url: string;
-}
 
 //TODO:  PATHS SHOULD BE PULLED FROM SOME SORT OF CONFIG NOT HARD CODED NOT DONE AS OF August 2nd 2026
 
@@ -30,9 +27,6 @@ export class AuthService {
       }); 
     }
   
-   googleLogin() {
-    return this.http.get<LoginRedirectResponse>("http://localhost:4000/api/tenant/google"); 
-   }
 
    exchangeCode(code: string)
    {
@@ -47,7 +41,7 @@ export class AuthService {
    //will accurately reflect this 
    completeGoogleSetup(businessName:string, industry: string, teamSize: string)
    {
-    return this.http.post("http://localhost:4000/api/tenant/googl-setup", {
+    return this.http.post("http://localhost:4000/api/tenant/google-setup", {
       tenantName: businessName,
       businessName: businessName,
     });

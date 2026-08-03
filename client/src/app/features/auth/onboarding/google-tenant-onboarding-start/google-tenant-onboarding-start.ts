@@ -63,7 +63,7 @@ export class GoogleSetupComponent {
       .subscribe({
         next: () => {
           this.isLeaving.set(true);
-          setTimeout(() => this.router.navigate(['/dummy']), 250);
+          setTimeout(() => this.router.navigate(['/auth/login']), 250);
         },
         error: () => this.isSubmitting.set(false),
       });
