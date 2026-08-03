@@ -13,7 +13,7 @@ import morgan from 'morgan';
 import { sessionMiddleware } from './middleware/SessionConfig';
 
 const app = express();
-app.use(cors({ origin: 'http://localhost:4200', credentials: true }));
+app.use(cors({ origin: 'http://localhost:4200', credentials: true}));
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));
@@ -22,7 +22,7 @@ app.use(sessionMiddleware);
 app.use('/api/tenant/register', tenantRegister);
 app.use('/api/tenant/login', login);
 app.use('/api/tenant/google', GoogleLogin);
-app.use('/api/tenant/googl-setup', Googlesetup);
+app.use('/api/tenant/google-setup', Googlesetup);
 app.use('/api/tenant/exchange-code', ExchangeCode)
 //app.use('/api/auth', authRoutes);
 app.use('/api/keys', AuthRequired, () => {} );
@@ -38,4 +38,6 @@ app.post('/auth/logout', (req, res) => {
 });
 
 app.use(errorHandler);
+
+
 export default app;

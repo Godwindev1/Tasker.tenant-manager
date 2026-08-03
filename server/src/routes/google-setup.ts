@@ -8,7 +8,6 @@ interface SetupInfo
     BusinessName: string;
 }
 
-const frontend_login_route = process.env.frontend_login_route;
 
 
 const router = Router();
@@ -20,12 +19,23 @@ router.post("/", async (req, res, next ) => {
         console.error('[session] req.session is unavailable during login');
         return res.status(500).json({ success: false, message: 'Session is not initialized' });
     }
-    
-    const response  = await apiClient.post('/api/tenant/google-setup', req.body);
-    
-    res.redirect(frontend_login_route ?? "");
 
-  } catch (err) { next(err); }
+    //console.log("request cookies: ",  req.headers.cookie);
+    
+    const response  = await apiClient.post('/api/tenant/google-setup', req.body, {
+         headers: { Cookie: req.headers.cookie ?? '' }
+    });
+    
+    //NOTE: Google Setup would not Call and would redirect to an https version of the endpoint if we do not use https
+    console.log("setup response", response.headers.toString());
+    res.status(200).json({ success: true });
+
+  } catch (err : any) {
+    if (err.response?.status === 409) {
+        return res.status(200).json({ success: true });
+    }
+     next(err);
+  }
 
 });
 

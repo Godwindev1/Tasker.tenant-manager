@@ -12,14 +12,7 @@ router.get("/", async (req, res, next ) => {
         return res.status(500).json({ success: false, message: 'Session is not initialized' });
     }
     
-    const response = await apiClient.get('/api/tenant/google-login');
-    const googleRedirectUrl = response.headers['location'];
-
-    if (!googleRedirectUrl) {
-        return res.status(500).json({ success: false, message: 'No redirect location returned from backend' });
-    }
-
-    return res.status(200).json({ url: googleRedirectUrl });
+     res.redirect(process.env.API_BASE_URL + '/api/tenant/google-login');
 
   } catch (err) { next(err); }
 
