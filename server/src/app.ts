@@ -15,6 +15,8 @@ import Send2FA from './routes/Send-2FA-verification'
 import Verify2FA from './routes/Verify-2FA'
 import SendVerificationMail from './routes/SendVerificationMail'
 import ConfirmEmail from './routes/Confirm-email'
+import RequestResetPassword from './routes/RequestResetPassword'
+import ResetPassword from './routes/ResetPassword'
 import morgan from 'morgan';
 import { sessionMiddleware } from './middleware/SessionConfig';
 
@@ -35,6 +37,10 @@ app.use('/api/tenant/Enable2FA', AuthRequired, Enable2FA);
 app.use('/api/tenant/Disable2FA', AuthRequired, Disable2FA);
 app.use('/api/tenant/Send2FA', AuthRequired, Send2FA);
 app.use('/api/tenant/Verify2FA', AuthRequired, Verify2FA);
+
+// Password reset flow
+app.use('/api/tenant/RequestResetPassword', RequestResetPassword);
+app.use('/api/tenant/ResetPassword', ResetPassword);
 
 //ALSO IN NEED OF TESTING 
 app.use('/api/tenant/SendVerificationMail', SendVerificationMail);
