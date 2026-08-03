@@ -8,6 +8,8 @@ import { Dummy } from './features/auth/dummy/dummy';
 import { GoogleSetupComponent } from './features/auth/onboarding/google-tenant-onboarding-start/google-tenant-onboarding-start';
 import { ShellLayoutComponent } from './features/dashboard/dashboard-layout';
 import { ApiKeysComponent } from './features/dashboard/api-keys/api-keys';
+import { PasswordResetRequestComponent } from './features/auth/password-reset/request/request';
+import { PasswordResetConfirmComponent } from './features/auth/password-reset/confirm/confirm';
 
 export const routes: Routes = [
   { path: 'auth/signup', component: SignupComponent },
@@ -17,6 +19,8 @@ export const routes: Routes = [
   //call back routes for google login
   { path: 'auth/exchange-code', component: ExchangeCodeComponent },
   { path: 'auth/google-setup', component: GoogleSetupComponent }, 
+  { path: 'auth/forgot-password', component: PasswordResetRequestComponent },
+  { path: 'auth/confirm-reset', component: PasswordResetConfirmComponent },
 
   {
     path: 'dashboard',
