@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -21,6 +22,7 @@ export class TenantLoginComponent {
     accessKey: [''],
   }) 
 
+  router = inject(Router);
   get f()
   {
     return this.Loginform.controls;
@@ -33,7 +35,7 @@ export class TenantLoginComponent {
   onAuthenticate(): void {
     this.authservice.Login(this.Loginform.controls.email.value ?? '', this.f.accessKey.value ?? '')
     .subscribe({
-        next: (res) => console.log('Logged in', res),
+        next: (res) => this.router.navigate(['dummy']),
         error: (err) => console.error('login failed', err),
     });
   }
