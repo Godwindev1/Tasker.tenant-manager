@@ -56,7 +56,17 @@ export class PasswordResetConfirmComponent {
     this.loading.set(true);
     this.errorMessage.set(null);
 
+    const UserID = this.route.snapshot.queryParamMap.get('userId')
+    const resetToken = this.route.snapshot.queryParamMap.get('resetToken')
+
     // TODO: point at the real endpoint, e.g. this.authservice.resetPassword(token, newPassword)
+    this.authservice.ConfirmReset(UserID ?? "", resetToken ?? "", this.f.accessKey.value ?? "")
+    .subscribe(
+      {
+        next: (res) => this.router.navigate(['auth/login']),
+        error: (err) => console.error("Password reset failed", err)
+      }
+    );
   }
 
   togglePasswordVisibility(): void {

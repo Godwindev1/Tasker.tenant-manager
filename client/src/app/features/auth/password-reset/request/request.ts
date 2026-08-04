@@ -40,6 +40,15 @@ export class PasswordResetRequestComponent {
     this.errorMessage.set(null);
 
     // TODO: point at the real endpoint, e.g. this.authservice.requestPasswordReset(email)
+    this.authservice.ForgotPassword(this.f.email.value ?? "")
+    .subscribe(
+      {
+        next: () => {
+          this.submitted.set(true);
+        },
+        error: (err) => console.error("Password request failed", err)
+      }
+    );
   }
 
   onResend(): void {
@@ -56,6 +65,6 @@ export class PasswordResetRequestComponent {
   }
 
   backToLogin(): void {
-    this.router.navigate(['/login']);
+    this.router.navigate(['auth/login']);
   }
 }

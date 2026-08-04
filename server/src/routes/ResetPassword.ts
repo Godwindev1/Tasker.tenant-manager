@@ -5,15 +5,15 @@ import { HMACsign, timestampHeaderName, signatureHeaderName } from "../services/
 const router = Router();
 
 interface ResetPasswordDTO {
-  accountID: string;
-  ResetToken: string;
+  userId: string;
+  resetToken: string;
   NewPassword: string;
 }
 
 router.post("/", async (req, res, next) => {
-  const { accountID, ResetToken, NewPassword } = req.body as ResetPasswordDTO;
+  const { userId, resetToken, NewPassword } = req.body as ResetPasswordDTO;
 
-  if (!accountID || !ResetToken || !NewPassword) {
+  if (!userId || !resetToken || !NewPassword) {
     return res.status(400).json({
       success: false,
       message: "accountID, ResetToken, and NewPassword are required.",
@@ -25,7 +25,7 @@ router.post("/", async (req, res, next) => {
   try {
     const { data } = await apiClient.post(
       "/api/tenant/ResetPassword",
-      { accountID, ResetToken, NewPassword },
+      { userId: userId, resetToken: resetToken, NewPassword: NewPassword },
       {
         headers: {
           [timestampHeaderName]: hmac.timestamp,

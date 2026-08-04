@@ -4,40 +4,17 @@ import { HMACsign, timestampHeaderName, signatureHeaderName } from "../services/
 
 const router = Router();
 
-const redirectHostAllowlist = process.env.PASSWORD_RESET_REDIRECT_HOST_ALLOWLIST
-  ? process.env.PASSWORD_RESET_REDIRECT_HOST_ALLOWLIST.split(",").map(host => host.trim()).filter(Boolean)
-  : [];
-
-function isRedirectHostAllowed(uri: string): boolean {
-  try {
-    const parsedUrl = new URL(uri);
-    const host = parsedUrl.hostname; // hostname excludes port and IPv6 brackets
-    return redirectHostAllowlist.includes(host);
-  } catch (error) {
-    return false;
-  }
-}
 
 interface RequestResetPasswordDTO {
-  TenantAccountEmail: string;
-  RedirectUri: string;
+  email: string;
 }
 
 router.post("/", async (req, res, next) => {
-  const { TenantAccountEmail, RedirectUri } = req.body as RequestResetPasswordDTO;
-
-  if (!TenantAccountEmail || !RedirectUri) {
+  const { email } = req.body as RequestResetPasswordDTO;
+  if (!email ) {
     return res.status(400).json({
       success: false,
-      message: "TenantAccountEmail and RedirectUri are required.",
-    });
-  }
-
-  if (!isRedirectHostAllowed(RedirectUri)) {
-    return res.status(400).json({
-      success: false,
-      message:
-        "RedirectUri host is not in the allowlist. Use an exact hostname match in PASSWORD_RESET_REDIRECT_HOST_ALLOWLIST.",
+      message: "Email is required.",
     });
   }
 
@@ -46,7 +23,7 @@ router.post("/", async (req, res, next) => {
   try {
     const { data } = await apiClient.post(
       "/api/tenant/RequestResetPassword",
-      { TenantAccountEmail, RedirectUri },
+      req.body,
       {
         headers: {
           [timestampHeaderName]: hmac.timestamp,
@@ -54,6 +31,7 @@ router.post("/", async (req, res, next) => {
         },
       }
     );
+
 
     res.json(data);
   } catch (err) {

@@ -74,4 +74,21 @@ export class AuthService {
         email: Email,
       });
    }
+
+
+   ForgotPassword(Email: string )
+   {
+      return this.http.post("http://localhost:4000/api/tenant/RequestResetPassword", {
+        email: Email,
+      });
+   }
+
+  ConfirmReset( userId:string, resetToken: string,  NewPassword: string)
+   {
+      return this.http.post("http://localhost:4000/api/tenant/ResetPassword", {
+        userId: userId,
+        resetToken: resetToken,
+        NewPassword: NewPassword,      
+      });
+   }
 }
