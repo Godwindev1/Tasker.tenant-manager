@@ -94,15 +94,15 @@
           name="operatorEmail"
           formControlName="email"
           placeholder="operator@tenant.com"
+          style="padding-left: 38px;"
           class="w-full h-[33px] pl-[38px] form-input pr-3 rounded-[7.5px] border border-gray-300 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#212B3A]/20 focus:border-[#212B3A]/40"
         />
-
-         @if(f.email.invalid && (f.email.dirty || f.email.touched)) {
+      </div>
+       @if(f.email.invalid && (f.email.dirty || f.email.touched)) {
               <div class="error-list form-group">
                 @if (f.email.hasError('email')) { <p>Not a valid email.</p> }
               </div>
             }
-      </div>
     </div>
 
     <!-- Access Key: gap email input->label ≈ 32px, label->input ≈ 13px, input h=33 -->
@@ -132,6 +132,12 @@
           class="w-full h-[33px] pl-[38px] pr-3 rounded-[7.5px] border border-gray-300 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#212B3A]/20 focus:border-[#212B3A]/40"
         />
       </div>
+
+          @if( UseInvalidCredentialsMessage() ) {
+              <div class="error-list form-group">
+                 <p> Invalid Credentials </p> 
+              </div>
+          }
     </div>
 
     <!-- Authenticate: gap input->button ≈ 17px, button h=50, rx=8, fill #212B3A -->

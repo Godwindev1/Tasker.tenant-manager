@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 
 
@@ -13,21 +14,35 @@ import { Router } from '@angular/router';
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
-export class TenantLoginComponent {
+export class TenantLoginComponent implements OnInit, OnDestroy {
   showPassword = false;
-
+  UseInvalidCredentialsMessage = signal(false);
   public authservice = inject(AuthService);
   private fb = inject(FormBuilder);
-
+ 
   Loginform = this.fb.group({
     email: ['', Validators.email],
     accessKey: [''],
   }) 
 
+  private routeSub!: Subscription;
   router = inject(Router);
+  route = inject(ActivatedRoute);
   get f()
   {
     return this.Loginform.controls;
+  }
+
+  ngOnInit(): void {
+    this.routeSub = this.route.queryParams.subscribe(params => {
+      const Result = (this.route.snapshot.queryParamMap.get("Failed") === 'true' && true) ?? false;
+      this.UseInvalidCredentialsMessage.set(Result);
+    });
+   
+  }
+  
+  ngOnDestroy(): void {
+    this.routeSub.unsubscribe();
   }
 
   onGoogleAuth(): void {
@@ -47,7 +62,11 @@ export class TenantLoginComponent {
             this.router.navigate(['dashboard/api-keys']);
           }
         },
-        error: (err) => console.error('login failed', err),
+        error: (err) => {
+          this.router.navigate(['auth/login'], { queryParams: {
+            Failed: true
+          } });
+        } ,
     });
   }
 
