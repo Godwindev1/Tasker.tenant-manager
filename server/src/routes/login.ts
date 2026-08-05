@@ -4,8 +4,13 @@ import { HMACsign, timestampHeaderName, signatureHeaderName } from "../services/
 
 const router = Router();
 
-interface LoginSuccessResponse {
+interface AccessToken {
     token: string;
+}
+
+interface LoginSuccessResponse {
+    accessToken: AccessToken;
+    refreshTokenRaw: string;
 }
 
 interface TwoFactorResponse {
@@ -49,7 +54,9 @@ router.post("/", async (req, res, next ) => {
     }
     else
     {
-        req.session.jwt = data.token;
+        req.session.jwt = data.accessToken.token;
+        req.session.jwtExpiresAt = Date.now() + 15 * 60_000; //must be Synced with Backends Expiry time which is also 15 minutes
+        req.session.refreshToken = data.refreshTokenRaw;
         res.json({ success: true });
     }
 
