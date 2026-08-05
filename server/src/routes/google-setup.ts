@@ -27,7 +27,7 @@ router.post("/", async (req, res, next ) => {
     });
     
     //NOTE: Google Setup would not Call and would redirect to an https version of the endpoint if we do not use https
-    console.log("setup response", response.headers.toString());
+    //console.log("setup response", response.headers.toString());
     res.status(200).json({ success: true });
 
   } catch (err : any) {

@@ -14,6 +14,7 @@ interface LoginSuccessResponse {
     accessToken: AccessToken;
     refreshTokenRaw: string;
 }
+
 interface statusresponse
 {
     [code: string]: any

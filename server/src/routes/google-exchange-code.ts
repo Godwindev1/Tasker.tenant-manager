@@ -14,8 +14,14 @@ interface BadRequest
     [code: string]: any
 }
 
-class LoginSuccessResponse {
-    token: string | null = null;
+
+interface AccessToken {
+    token: string;
+}
+
+interface LoginSuccessResponse {
+    accessToken: AccessToken;
+    refreshTokenRaw: string;
 }
 
 type ExchangeCodeResponse = BadRequest | LoginSuccessResponse;
@@ -40,9 +46,11 @@ router.post("/", async (req, res, next ) => {
             
     });
 
-    if(data.token != null)
+    if(data.accessToken != null)
     {
-        req.session.jwt = data.token;
+        req.session.jwt = data.accessToken.token;
+        req.session.jwtExpiresAt = Date.now() + 15 * 60_000; //must be Synced with Backends Expiry time which is also 15 minutes
+        req.session.refreshToken = data.refreshTokenRaw;
         res.json({success: true});
     }
     else
