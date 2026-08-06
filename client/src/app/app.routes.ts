@@ -12,6 +12,7 @@ import { PasswordResetRequestComponent } from './features/auth/password-reset/re
 import { PasswordResetConfirmComponent } from './features/auth/password-reset/confirm/confirm';
 import { TwoFactorAuthComponent } from './features/auth/2FA/two-factor';
 import { EmailVerificationComponent } from './features/auth/email-verification/email-verification';
+import { authGuard } from './core/Guard/Auth.Guard';
 
 export const routes: Routes = [
   { path: 'auth/signup', component: SignupComponent },
@@ -29,7 +30,8 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     component: ShellLayoutComponent,
-    children: [{ path: 'api-keys', component: ApiKeysComponent }],
+    canActivate: [authGuard],//Addition for Auth Guard TO TEST
+    children: [{ path: 'api-keys', component: ApiKeysComponent,   }], 
   },
 
   { path: 'dummy', component: Dummy },  

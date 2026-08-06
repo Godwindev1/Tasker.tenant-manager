@@ -21,12 +21,18 @@ import ResetPassword from './routes/ResetPassword'
 import morgan from 'morgan';
 import { sessionMiddleware } from './middleware/SessionConfig';
 import { requireFreshToken } from './middleware/RequireRefreshToken';
+import router from './routes/ResetPassword';
 const app = express();
 app.use(cors({ origin: 'http://localhost:4200', credentials: true}));
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));
 app.use(sessionMiddleware);
+
+
+router.get('/auth/session', (req, res) => {
+  res.json({ authenticated: !!req.session.jwt });
+});
 
 app.use('/api/tenant/register', tenantRegister);
 app.use('/api/tenant/login', login);
