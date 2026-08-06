@@ -12,13 +12,13 @@ export const authGuard: CanActivateFn = async () => {
 
   try {
     const { authenticated } = await firstValueFrom(
-      http.get<{ authenticated: boolean }>('/api/auth/session', { withCredentials: true })
+      http.get<{ authenticated: boolean }>('http://localhost:4000/api/tenant/session', { withCredentials: true })
     );
     if (authenticated) return true;
   } catch {
     // fall through to redirect
   }
 
-  router.navigate(['/login']);
+  router.navigate(['auth/login']);
   return false;
 };

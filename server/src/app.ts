@@ -30,9 +30,9 @@ app.use(morgan('dev'));
 app.use(sessionMiddleware);
 
 
-router.get('/auth/session', (req, res) => {
+app.use("/api/tenant/session", router.get('/', (req, res) => {
   res.json({ authenticated: !!req.session.jwt });
-});
+}));
 
 app.use('/api/tenant/register', tenantRegister);
 app.use('/api/tenant/login', login);
