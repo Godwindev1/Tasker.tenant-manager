@@ -1,0 +1,13 @@
+ @keyframes modalIn {
+      0% { opacity: 0; transform: translateY(14px) scale(.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes backdropIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .backdrop-in { animation: backdropIn .21s cubic-bezier(.22,1,.36,1) forwards; }
+    .modal-in { animation: modalIn .37s cubic-bezier(.34,1.56,.64,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .backdrop-in, .modal-in { animation: none; }
+    }

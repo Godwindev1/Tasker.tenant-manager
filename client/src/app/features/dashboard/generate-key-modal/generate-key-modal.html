@@ -1,0 +1,106 @@
+ @if (visible()) {
+      <div class="fixed inset-0 z-40 flex items-center justify-center bg-black/40 backdrop-in" (click)="close.emit()">
+        <div class="w-full max-w-[520px] rounded-2xl bg-white shadow-xl modal-in" (click)="$event.stopPropagation()">
+          <!-- Header -->
+          <div class="flex items-start justify-between border-b border-[#D1D5DB] px-8 pt-7 pb-5">
+            <div>
+              <h2 class="font-mono text-2xl font-bold text-[#212B3A]">Generate API Key</h2>
+              <p class="mt-1 text-[15px] text-[#44474C]">Create a new token to authenticate with our services.</p>
+            </div>
+            <button
+              type="button"
+              aria-label="Close"
+              class="text-[#6B7280] transition-colors hover:text-[#212B3A]"
+              (click)="close.emit()"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Body -->
+          <div class="flex flex-col gap-6 px-8 py-7">
+            <div>
+              <label class="font-mono text-sm text-[#212B3A]">Key Name</label>
+              <input
+                type="text"
+                placeholder="e.g. Dashboard Web Client"
+                class="mt-2 w-full rounded-[10px] border border-[#D1D5DB] px-4 py-3 text-[15px] text-[#212B3A] placeholder:text-[#9AA0A9] outline-none transition-shadow focus:border-[#E8A33D] focus:ring-2 focus:ring-[#E8A33D]/30"
+                [value]="keyName()"
+                (input)="keyName.set($any($event.target).value)"
+              />
+            </div>
+
+            <div>
+              <label class="font-mono text-sm text-[#212B3A]">Environment</label>
+              <div class="mt-2 flex rounded-[10px] border border-[#D1D5DB] bg-[#F3F4F6] p-1">
+                @for (env of environments; track env) {
+                  <button
+                    type="button"
+                    class="flex-1 rounded-[8px] py-2 font-mono text-[15px] transition-colors"
+                    [class]="environment() === env
+                      ? 'bg-white text-[#212B3A] shadow-sm'
+                      : 'text-[#6B7280] hover:text-[#212B3A]'"
+                    (click)="environment.set(env)"
+                  >
+                    {{ env === 'live' ? 'Live' : 'Test' }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div>
+              <label class="font-mono text-sm text-[#212B3A]">Expiration</label>
+              <div class="relative mt-2">
+                <select
+                  class="w-full appearance-none rounded-[10px] border border-[#D1D5DB] bg-white px-4 py-3 text-[15px] text-[#212B3A] outline-none focus:border-[#E8A33D] focus:ring-2 focus:ring-[#E8A33D]/30"
+                  [value]="expiration()"
+                  (change)="expiration.set($any($event.target).value)"
+                >
+                  <option value="30">30 days</option>
+                  <option value="60">60 days</option>
+                  <option value="90">90 days</option>
+                  <option value="never">Never</option>
+                </select>
+                <svg
+                  class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#6B7280]"
+                  width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                >
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex gap-3 rounded-[10px] bg-[#F3F4F6] px-4 py-3.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#585F6C" stroke-width="2" class="mt-0.5 shrink-0">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.1 9a3 3 0 015.8 1c0 2-3 2-3 4M12 17h.01" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <p class="text-[13.5px] text-[#44474C]">
+                For security reasons, your full API key will only be shown once after generation. Store it securely.
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="flex items-center justify-end gap-6 rounded-b-2xl bg-[#F3F4F6] px-8 py-5">
+            <button
+              type="button"
+              class="font-mono text-[15px] text-[#212B3A]"
+              (click)="close.emit()"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="flex items-center gap-2 rounded-[10px] bg-[#212B3A] px-6 py-3 font-mono text-[15px] font-semibold text-white transition-transform active:scale-[.97] disabled:opacity-50"
+              [disabled]="!keyName().trim()"
+              (click)="submit()"
+            >
+              Generate Key →
+            </button>
+          </div>
+        </div>
+      </div>
+    }

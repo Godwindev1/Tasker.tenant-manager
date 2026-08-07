@@ -41,10 +41,23 @@
           </a>
         </nav>
 
+        @if (isModalOpen())
+        {
+          <app-generate-api-key-modal  #generateModal="apiKeyModal"  (close)="onModalClosed()"  (generate)="onGenerateKey($event)" />
+        }
+
+        @if (isRevealOpen())
+        {
+          <app-api-key-reveal-modal [isOpen]="true" (close)="onRevealModalClosed()" />
+        }
+
+              
+
         <!-- Bottom actions -->
         <div class="mt-auto flex flex-col gap-3">
           <button
             type="button"
+            (click)="openModal()"
             class="flex items-center justify-center gap-2 rounded-full bg-[#212B3A] px-4 py-2.5 text-sm font-medium text-white transition-transform duration-200 ease-[cubic-bezier(.22,1,.36,1)] active:scale-[0.97] hover:opacity-90"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -52,6 +65,7 @@
             </svg>
             Generate Key
           </button>
+          
           <button
             type="button"
             class="flex items-center gap-2 px-3 py-1.5 text-sm text-[#585F6C] transition-colors hover:text-[#212B3A]"
