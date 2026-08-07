@@ -7,7 +7,6 @@ const router = Router();
 
 router.post("/", async (req, res, next ) => {
 
-    console.log(`Path:${apiClient.defaults.baseURL}`);
     const hmac = HMACsign('/api/tenant/Send-2fa', JSON.stringify(req.body));
     
     try {
