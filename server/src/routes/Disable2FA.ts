@@ -5,13 +5,14 @@ import { HMACsign, timestampHeaderName, signatureHeaderName } from "../services/
 const router = Router();
 
 router.post("/", async (req, res, next ) => {
-
+    const token = res.locals.token;
     console.log(`Path:${apiClient.defaults.baseURL}`);
     const hmac = HMACsign('/api/tenant/Disable2FA', JSON.stringify(req.body));
     
     try {
     const { data } = await apiClient.post('/api/tenant/Disable2FA', {
       headers: { 
+        Authorization: `Bearer ${token}`,
         [timestampHeaderName]: hmac.timestamp,
         [signatureHeaderName]: hmac.signature
       },

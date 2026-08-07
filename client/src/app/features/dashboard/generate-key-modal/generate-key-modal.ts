@@ -3,7 +3,7 @@ import { Component, EventEmitter, output, signal } from '@angular/core';
 export interface GenerateKeyPayload {
   name: string;
   environment: 'live' | 'test';
-  expiration: string;
+  expiration: string | null;
 }
 
 @Component({

@@ -48,7 +48,7 @@
 
         @if (isRevealOpen())
         {
-          <app-api-key-reveal-modal [isOpen]="true" (close)="onRevealModalClosed()" />
+          <app-api-key-reveal-modal [apiKey]="ApiKey()" [isOpen]="true" (close)="onRevealModalClosed()" />
         }
 
               
