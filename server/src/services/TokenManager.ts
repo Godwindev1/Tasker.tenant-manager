@@ -14,12 +14,14 @@ export async function ensureFreshAccessToken(req: Request): Promise<string> {
   if (!isExpiringSoon) return jwt;
 
   try {
-    const hmac = HMACsign('/api/tenant/logout', JSON.stringify({ refreshToken }));
+  const hmac = HMACsign('/api/tenant/refresh', JSON.stringify({ refreshToken }));
 
-    const { data } = await apiClient.post('api/tenant/refresh', { refreshToken }, {
+  const { data } = await apiClient.post('api/tenant/refresh', { refreshToken }, {
+    headers: {
       [timestampHeaderName]: hmac.timestamp,
       [signatureHeaderName]: hmac.signature
-    });
+    }
+  });
 
     req.session.jwt = data.accessToken.token;
     req.session.jwtExpiresAt = Date.now() + 15 * 60_000;
