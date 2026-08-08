@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { OnInit, OnDestroy } from '@angular/core';
+import { ApiKeyDto, ApiKeysService } from '../../../core/services/ApiKeys.service';
+import { formatDate, formatRelative } from '../../../shared/utils/date-format.util';
 type KeyStatus = 'live' | 'active' | 'expiring' | 'revoked';
 
 interface ApiKeyRow {
@@ -28,13 +30,47 @@ const STATUS_STYLES: Record<KeyStatus, { label: string; text: string; bg: string
   templateUrl: `./api-keys.html`,
   styleUrl: `./api-keys.css`,
 })
-export class ApiKeysComponent {
+export class ApiKeysComponent implements OnInit, OnDestroy{
   statusStyle = (status: KeyStatus) => STATUS_STYLES[status];
 
-  keys: ApiKeyRow[] = [
-    { name: 'Production Service', maskedKey: 'sk_live_····9a2f', status: 'live', created: 'Oct 24, 2023', expires: 'Never', lastUsed: '2m ago' },
-    { name: 'Staging Environment', maskedKey: 'sk_test_····4c82', status: 'active', created: 'Nov 12, 2023', expires: 'Never', lastUsed: '1h ago' },
-    { name: 'Temporary Integration', maskedKey: 'sk_temp_····b7e1', status: 'expiring', created: 'Jan 05, 2024', expires: 'in 3 days', expiresUrgent: true, lastUsed: '14h ago' },
-    { name: 'Legacy Analytics API', maskedKey: 'sk_live_····01fa', status: 'revoked', created: 'Aug 15, 2022', expires: '', revokedOn: 'Sep 30, 2023' },
-  ];
+  private keysService = inject(ApiKeysService);
+  keys = computed(() => this.keysService.keys().map(toApiKeyRow));
+
+  ngOnInit(): void {
+   this.keysService.refetch();
+  }
+
+  ngOnDestroy(): void {
+  }
+}
+
+
+
+//HELPERS
+const EXPIRING_SOON_DAYS = 7;
+
+function toApiKeyRow(dto: ApiKeyDto): ApiKeyRow {
+  const status = mapStatus(dto);
+  return {
+    name: dto.keyName,
+    maskedKey: `${dto.keyPrefix}······${dto.lastFour}`,
+    status,
+    created: formatDate(dto.createdAt),
+    expires: dto.expiryDate ? formatDate(dto.expiryDate) : 'Never',
+    expiresUrgent: status === 'expiring',
+    lastUsed: dto.lastUsedAt ? formatRelative(dto.lastUsedAt) : undefined,
+    revokedOn: dto.isRevoked ? formatDate(dto.revokedAt) : undefined,
+  };
+}
+
+function mapStatus(dto: ApiKeyDto): KeyStatus {
+  if (dto.isRevoked) return 'revoked';
+  if (isExpiringSoon(dto.expiryDate, EXPIRING_SOON_DAYS)) return 'expiring';
+  return dto.keyPrefix.startsWith('sk_live_') ? 'live' : 'active';
+}
+
+function isExpiringSoon(expiryDate: string, days: number): boolean {
+  const expiry = new Date(expiryDate).getTime();
+  const threshold = Date.now() + days * 24 * 60 * 60 * 1000;
+  return expiry <= threshold;
 }

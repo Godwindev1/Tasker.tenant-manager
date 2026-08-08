@@ -41,6 +41,7 @@ export class ShellLayoutComponent {
 
   onRevealModalClosed(){
     this.isRevealOpen.set(false);
+     this.KeysService.refetch();
   }
 
   onGenerateKey(payload: GenerateKeyPayload) {

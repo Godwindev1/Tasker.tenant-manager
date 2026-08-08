@@ -5,7 +5,7 @@
       </p>
 
       <div class="mt-8 flex flex-col gap-4">
-        @for (key of keys; track key.name; let i = $index) {
+        @for (key of keys(); track key.name; let i = $index) {
           <article
             class="key-card fade-in-up rounded-xl border border-[#D1D5DB] bg-white px-6 pt-6 pb-5 transition-shadow duration-200 ease-out hover:shadow-[0_4px_16px_-4px_rgba(33,43,58,0.1)]"
             [class.opacity-60]="key.status === 'revoked'"
@@ -37,12 +37,6 @@
                   </h2>
                   <div class="mt-0.5 flex items-center gap-1.5 font-mono text-[13px] text-[#585F6C]">
                     {{ key.maskedKey }}
-                    <button type="button" aria-label="Copy key" class="text-[#585F6C] transition-colors hover:text-[#212B3A]">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="12" height="12" rx="2"/>
-                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                      </svg>
-                    </button>
                   </div>
                 </div>
               </div>
