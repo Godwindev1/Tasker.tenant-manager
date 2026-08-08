@@ -15,7 +15,7 @@ router.post("/", async (req, res, next ) => {
     }
 
      if (req.session.refreshToken) {
-        await apiClient.post('/auth/logout', {
+        await apiClient.post('/api/tenant/logout', {
             refreshToken: req.session.refreshToken,
             headers: { 
                 [timestampHeaderName]: hmac.timestamp,

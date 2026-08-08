@@ -1,6 +1,7 @@
 // tokenManager.ts
 import { Request } from 'express';
 import { apiClient } from './apiclient';
+import { HMACsign, signatureHeaderName, timestampHeaderName } from './HMACSHA256Helper';
 
 export async function ensureFreshAccessToken(req: Request): Promise<string> {
   const { jwt, jwtExpiresAt, refreshToken } = req.session;
@@ -13,7 +14,13 @@ export async function ensureFreshAccessToken(req: Request): Promise<string> {
   if (!isExpiringSoon) return jwt;
 
   try {
-    const { data } = await apiClient.post('/auth/refresh', { refreshToken });
+    const hmac = HMACsign('/api/tenant/logout', JSON.stringify({ refreshToken }));
+
+    const { data } = await apiClient.post('api/tenant/refresh', { refreshToken }, {
+      [timestampHeaderName]: hmac.timestamp,
+      [signatureHeaderName]: hmac.signature
+    });
+
     req.session.jwt = data.accessToken.token;
     req.session.jwtExpiresAt = Date.now() + 15 * 60_000;
     req.session.refreshToken = data.refreshToken;

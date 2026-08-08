@@ -19,6 +19,7 @@ import ConfirmEmail from './routes/Confirm-email'
 import RequestResetPassword from './routes/RequestResetPassword'
 import ResetPassword from './routes/ResetPassword'
 import ApiKeyGenerate from './routes/GenerateApiKey'
+import GetApiKeys from './routes/GetApiKeys'
 import morgan from 'morgan';
 import { sessionMiddleware } from './middleware/SessionConfig';
 import { requireFreshToken } from './middleware/RequireRefreshToken';
@@ -55,9 +56,7 @@ app.use('/api/tenant/ResetPassword', ResetPassword);
 app.use('/api/tenant/SendVerificationMail', SendVerificationMail);
 app.use('/api/tenant/ConfirmEmail', ConfirmEmail);
 app.use('/api/tenant/Api-keys/generate', AuthRequired, requireFreshToken, ApiKeyGenerate );
-
+app.use('/api/tenant/Api-keys/GetKeys', AuthRequired, requireFreshToken, GetApiKeys );
 
 app.use(errorHandler);
-
-
 export default app;
