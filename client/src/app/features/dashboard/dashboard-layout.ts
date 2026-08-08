@@ -4,6 +4,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { GenerateApiKeyModalComponent, GenerateKeyPayload } from './generate-key-modal/generate-key-modal';
 import { KeyRevealComponent } from './key-reveal-modal/key-reveal-modal';
 import { ApiKeysService } from '../../core/services/ApiKeys.service';
+import { AuthService } from '../../core/services/auth.service';
 
 /**
  * App shell: persistent sidebar + topbar around routed page content.
@@ -20,6 +21,7 @@ export class ShellLayoutComponent {
   isModalOpen = signal(false);
   isRevealOpen = signal(false);
 
+  authService = inject(AuthService);
   ApiKey = signal("");
   generateModal = viewChild<GenerateApiKeyModalComponent>('generateModal');
   
@@ -59,5 +61,11 @@ export class ShellLayoutComponent {
     );
     console.log('generate key', payload);
     
+  }
+
+  onLogout(){
+    this.authService.Logout().subscribe( {
+      error: (err) => console.error(err)
+    });
   }
 }

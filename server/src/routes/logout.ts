@@ -7,7 +7,7 @@ const router = Router();
 router.post("/", async (req, res, next ) => {
 
     console.log(`Path:${apiClient.defaults.baseURL}`);
-    const hmac = HMACsign('/api/tenant/logout', JSON.stringify(req.body));
+    const hmac = HMACsign('/api/tenant/logout', JSON.stringify({ refreshToken: req.session.refreshToken }));
     
     if (!req.session) {
         console.error('[session] req.session is unavailable during login');
@@ -15,8 +15,7 @@ router.post("/", async (req, res, next ) => {
     }
 
      if (req.session.refreshToken) {
-        await apiClient.post('/api/tenant/logout', {
-            refreshToken: req.session.refreshToken,
+        await apiClient.post('/api/tenant/logout', { refreshToken: req.session.refreshToken }, {
             headers: { 
                 [timestampHeaderName]: hmac.timestamp,
                 [signatureHeaderName]: hmac.signature

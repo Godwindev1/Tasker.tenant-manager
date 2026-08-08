@@ -39,6 +39,11 @@ export class AuthService {
         password: password 
     }); 
   }
+
+  Logout()
+  {
+    return this.http.post("http://localhost:4000/api/tenant/logout", {});     
+  }
   
 
    exchangeCode(code: string)
