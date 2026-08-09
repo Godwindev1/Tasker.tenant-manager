@@ -58,7 +58,7 @@ app.use('/api/tenant/SendVerificationMail', SendVerificationMail);
 app.use('/api/tenant/ConfirmEmail', ConfirmEmail);
 app.use('/api/tenant/Api-keys/generate', AuthRequired, requireFreshToken, ApiKeyGenerate );
 app.use('/api/tenant/Api-keys/GetKeys', AuthRequired, requireFreshToken, GetApiKeys );
-app.use('/', AuthRequired, requireFreshToken, RevokeApiKey );
+app.use('/api/tenant/Api-keys', AuthRequired, requireFreshToken, RevokeApiKey );
 
 app.use(errorHandler);
 export default app;

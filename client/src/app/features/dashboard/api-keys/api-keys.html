@@ -40,19 +40,39 @@
                   </div>
                 </div>
               </div>
-
-              <span
-                class="flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium"
-                [class]="statusStyle(key.status).bg + ' ' + statusStyle(key.status).border"
-                [style.color]="statusStyle(key.status).text"
-              >
+              
+              <div class="flex h-full flex-col items-end gap-2">
                 <span
-                  class="h-1.5 w-1.5 rounded-full"
-                  [class]="statusStyle(key.status).dot"
-                  [class.live-pulse]="key.status === 'live'"
-                ></span>
-                {{ statusStyle(key.status).label }}
-              </span>
+                  class="flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium"
+                  [class]="statusStyle(key.status).bg + ' ' + statusStyle(key.status).border"
+                  [style.color]="statusStyle(key.status).text"
+                >
+                  <span
+                    class="h-1.5 w-1.5 rounded-full"
+                    [class]="statusStyle(key.status).dot"
+                    [class.live-pulse]="key.status === 'live'"
+                  ></span>
+                  {{ statusStyle(key.status).label }}
+                </span>
+
+                <button
+                  class="trash-btn"
+                  (click)="onRevoke(key.id)"
+                  aria-label="Delete key"
+                  title="Delete"
+                >
+                  <svg viewBox="0 0 12 14" xmlns="http://www.w3.org/2000/svg">
+                    <path class="can" d="M2 3.5h8l-.6 8.6a1 1 0 0 1-1 .9H3.6a1 1 0 0 1-1-.9L2 3.5Z" />
+                    <g class="lid">
+                      <path d="M1 3.5h10" />
+                      <path d="M4.3 3.5V2a.6.6 0 0 1 .6-.6h2.2a.6.6 0 0 1 .6.6v1.5" />
+                    </g>
+                    <line class="line line1" x1="4.2" y1="5.6" x2="4.4" y2="10.2" />
+                    <line class="line line2" x1="6" y1="5.6" x2="6" y2="10.2" />
+                    <line class="line line3" x1="7.8" y1="5.6" x2="7.6" y2="10.2" />
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <hr class="my-4 border-[#D1D5DB]" />

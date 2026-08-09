@@ -34,6 +34,11 @@ export class ApiKeysService {
     });
     }
 
+    RevokeAPiKey(id: string)
+    {
+       return this.http.post<Response>(`http://localhost:4000/api/tenant/Api-keys/${id}/revoke`, {});
+    }
+
     private _keys = signal<ApiKeyDto[]>([]);
     readonly keys = this._keys.asReadonly();
 

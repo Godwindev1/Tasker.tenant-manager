@@ -1,6 +1,6 @@
 import { Component, inject, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { GenerateApiKeyModalComponent, GenerateKeyPayload } from './generate-key-modal/generate-key-modal';
 import { KeyRevealComponent } from './key-reveal-modal/key-reveal-modal';
 import { ApiKeysService } from '../../core/services/ApiKeys.service';
@@ -63,8 +63,13 @@ export class ShellLayoutComponent {
     
   }
 
+  private router = inject(Router);
+
   onLogout(){
     this.authService.Logout().subscribe( {
+      next: () => { 
+       this.router.navigate(['auth/login']); 
+      },
       error: (err) => console.error(err)
     });
   }

@@ -15,3 +15,90 @@
     @media (prefers-reduced-motion: reduce) {
       .fade-in-up, .live-pulse { animation: none; }
     }
+
+
+
+
+
+
+
+
+
+    .trash-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background .2s ease, border-color .2s ease, transform .15s ease;
+}
+
+.trash-btn:active {
+  transform: scale(0.92);
+}
+.trash-btn svg {
+  width: 16px;
+  height: 16px;
+  overflow: visible;
+}
+
+/* lid group pivots open on hover */
+.lid {
+  transform-origin: 5px 7px;
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.trash-btn:hover .lid {
+  transform: rotate(-18deg) translateY(-1px);
+}
+
+.can, .lid, .line {
+  stroke: gray;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* inner lines settle slightly on hover */
+.line {
+  transition: transform .25s ease;
+}
+.trash-btn:hover .line1 { transform: translateY(1px); }
+.trash-btn:hover .line2 { transform: translateY(1.5px); }
+.trash-btn:hover .line3 { transform: translateY(1px); }
+
+/* deleting state: shake + lid pop + lines fall */
+.trash-btn.deleting {
+  pointer-events: none;
+  animation: shake .35s ease;
+}
+.trash-btn.deleting .lid {
+  animation: lidPop .5s ease forwards;
+}
+.trash-btn.deleting .can {
+  animation: canFade .5s ease forwards .1s;
+}
+.trash-btn.deleting .line {
+  animation: lineFall .5s ease forwards .1s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+@keyframes lidPop {
+  0% { transform: rotate(-18deg) translateY(-1px); opacity: 1; }
+  60% { transform: rotate(-45deg) translateY(-6px); opacity: 1; }
+  100% { transform: rotate(-45deg) translateY(-6px); opacity: 0; }
+}
+@keyframes canFade {
+  to { opacity: 0.15; }
+}
+@keyframes lineFall {
+  to { transform: translateY(5px); opacity: 0; }
+}

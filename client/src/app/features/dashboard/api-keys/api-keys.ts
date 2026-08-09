@@ -6,6 +6,7 @@ import { formatDate, formatRelative } from '../../../shared/utils/date-format.ut
 type KeyStatus = 'live' | 'active' | 'expiring' | 'revoked';
 
 interface ApiKeyRow {
+  id: string;
   name: string;
   maskedKey: string;
   status: KeyStatus;
@@ -36,6 +37,11 @@ export class ApiKeysComponent implements OnInit, OnDestroy{
   private keysService = inject(ApiKeysService);
   keys = computed(() => this.keysService.keys().map(toApiKeyRow));
 
+  onRevoke(id: string)
+  {
+    this.keysService.RevokeAPiKey(id).subscribe(() => { this.keysService.refetch(); });
+  }
+
   ngOnInit(): void {
    this.keysService.refetch();
   }
@@ -52,6 +58,7 @@ const EXPIRING_SOON_DAYS = 7;
 function toApiKeyRow(dto: ApiKeyDto): ApiKeyRow {
   const status = mapStatus(dto);
   return {
+    id: dto.id,
     name: dto.keyName,
     maskedKey: `${dto.keyPrefix}······${dto.lastFour}`,
     status,
