@@ -2,6 +2,7 @@
 import { Router } from "express";
 import { apiClient } from "../services/apiclient";
 import { HMACsign, timestampHeaderName, signatureHeaderName } from "../services/HMACSHA256Helper";
+import { GetJwtExpiryTime } from "../services/ParseJwtExpiry";
 
 //TODO: INPUT VALIDATION FOR ALL ROUTES WITH ZOD not implemented As of august 2nd 2026
 interface ExchangeCodeDto
@@ -49,7 +50,7 @@ router.post("/", async (req, res, next ) => {
     if(data.accessToken != null)
     {
         req.session.jwt = data.accessToken.token;
-        req.session.jwtExpiresAt = Date.now() + 15 * 60_000; //must be Synced with Backends Expiry time which is also 15 minutes
+        req.session.jwtExpiresAt = GetJwtExpiryTime(); //must be Synced with Backends Expiry time which is also 15 minutes
         req.session.refreshToken = data.refreshTokenRaw;
         res.json({success: true});
     }

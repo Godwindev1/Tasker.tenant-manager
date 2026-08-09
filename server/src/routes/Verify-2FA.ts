@@ -3,6 +3,7 @@
 import { Router } from "express";
 import { apiClient } from "../services/apiclient";
 import { HMACsign, timestampHeaderName, signatureHeaderName } from "../services/HMACSHA256Helper";
+import { GetJwtExpiryTime } from "../services/ParseJwtExpiry";
 
 const router = Router();
 
@@ -37,7 +38,7 @@ router.post("/", async (req, res, next ) => {
     });
 
     req.session.jwt = data.accessToken.token;
-    req.session.jwtExpiresAt = Date.now() + 15 * 60_000; //must be Synced with Backends Expiry time which is also 15 minutes
+    req.session.jwtExpiresAt = GetJwtExpiryTime(); //must be Synced with Backends Expiry time which is also 15 minutes
     req.session.refreshToken = data.refreshTokenRaw;
     res.json({ success: true });
   } catch (err) { next(err); }

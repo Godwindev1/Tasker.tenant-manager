@@ -2,10 +2,20 @@
 import { Request } from 'express';
 import { apiClient } from './apiclient';
 import { HMACsign, signatureHeaderName, timestampHeaderName } from './HMACSHA256Helper';
+import { GetJwtExpiryTime } from './ParseJwtExpiry';
+
+interface AccessToken {
+    token: string;
+}
+
+interface LoginSuccessResponse {
+    accessToken: AccessToken;
+    refreshTokenRaw: string;
+}
 
 export async function ensureFreshAccessToken(req: Request): Promise<string> {
   const { jwt, jwtExpiresAt, refreshToken } = req.session;
-
+  
   if (!jwt || !refreshToken) {
     throw new Error('NO_SESSION');
   }
@@ -16,7 +26,7 @@ export async function ensureFreshAccessToken(req: Request): Promise<string> {
   try {
   const hmac = HMACsign('/api/tenant/refresh', JSON.stringify({ refreshToken }));
 
-  const { data } = await apiClient.post('api/tenant/refresh', { refreshToken }, {
+  const { data } = await apiClient.post<LoginSuccessResponse>('api/tenant/refresh', { refreshToken }, {
     headers: {
       [timestampHeaderName]: hmac.timestamp,
       [signatureHeaderName]: hmac.signature
@@ -24,8 +34,8 @@ export async function ensureFreshAccessToken(req: Request): Promise<string> {
   });
 
     req.session.jwt = data.accessToken.token;
-    req.session.jwtExpiresAt = Date.now() + 15 * 60_000;
-    req.session.refreshToken = data.refreshToken;
+    req.session.jwtExpiresAt = GetJwtExpiryTime();
+    req.session.refreshToken = data.refreshTokenRaw;
     return req.session.jwt ?? "";
   } catch {
     req.session.destroy(() => {});
