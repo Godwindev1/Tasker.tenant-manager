@@ -1,0 +1,284 @@
+<div class="mx-auto max-w-3xl px-8 py-10 page-enter">
+  <header class="mb-8">
+    <h1 class="text-2xl font-semibold text-[#111827]">Security Settings</h1>
+    <p class="mt-1 text-sm text-[#6B7280]">
+      Manage your account's security protocols and authentication methods.
+    </p>
+  </header>
+
+  <!-- Account Overview -->
+  <section class="mb-6 rounded-[10px] border border-[#D1D5DB] bg-white p-6">
+    <h2 class="flex items-center gap-2 text-base font-semibold text-[#111827]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" stroke-linecap="round" />
+      </svg>
+      Account Overview
+    </h2>
+
+    <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">User ID</p>
+        <p class="mt-1.5 rounded-md border border-[#D1D5DB] bg-[#F3F4F6] px-3 py-2 font-mono text-sm text-[#111827]">
+          {{ userId }}
+        </p>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Email Address</p>
+        <p class="mt-1.5 rounded-md border border-[#D1D5DB] bg-[#F3F4F6] px-3 py-2 text-sm text-[#111827]">
+          {{ email }}
+        </p>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Role</p>
+        <span
+          class="mt-1.5 inline-flex items-center rounded-full border border-[#BDC7DB] bg-[#D9E3F7] px-3 py-1 text-xs font-medium text-[#212B3A]"
+        >
+          {{ role }}
+        </span>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Last Login</p>
+        <p class="mt-1.5 flex items-center gap-1.5 text-sm text-[#44474C]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          {{ lastLogin }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Change Password -->
+  <section class="mb-6 rounded-[10px] border border-[#D1D5DB] bg-white p-6">
+    <h2 class="flex items-center gap-2 text-base font-semibold text-[#111827]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="5" y="11" width="14" height="9" rx="2" />
+        <path d="M8 11V7a4 4 0 018 0v4" stroke-linecap="round" />
+      </svg>
+      Change Password
+    </h2>
+    <p class="mt-1 text-sm text-[#6B7280]">
+      Ensure your account is using a long, random password to stay secure.
+    </p>
+
+    <form class="mt-5 space-y-5" (ngSubmit)="submitPasswordUpdate()">
+      <div>
+        <label for="current-password" class="text-sm font-medium text-[#212B3A]">Current Password</label>
+        <input
+          id="current-password"
+          type="password"
+          autocomplete="current-password"
+          [value]="currentPassword()"
+          (input)="updateCurrentPassword($event)"
+          class="mt-1.5 w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm text-[#111827] outline-none transition-colors duration-200 focus:border-[#E8A33D] focus:ring-2 focus:ring-[#E8A33D]/25"
+        />
+      </div>
+
+      <div>
+        <label for="new-password" class="text-sm font-medium text-[#212B3A]">New Password</label>
+        <div class="relative mt-1.5">
+          <input
+            id="new-password"
+            type="password"
+            autocomplete="new-password"
+            [value]="newPassword()"
+            (input)="updateNewPassword($event)"
+            class="w-full rounded-md border px-3 py-2 pr-9 text-sm text-[#111827] outline-none transition-colors duration-200 focus:border-[#E8A33D] focus:ring-2 focus:ring-[#E8A33D]/25"
+            [ngClass]="isNewPasswordValid() ? 'border-[#10B981]' : 'border-[#D1D5DB]'"
+          />
+          @if (isNewPasswordValid()) {
+            <svg
+              class="check-pop absolute right-2.5 top-1/2 -translate-y-1/2 text-[#10B981]"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12" />
+              <path d="M8 12.5l2.5 2.5L16 9.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          }
+        </div>
+      </div>
+
+      <div>
+        <label for="confirm-password" class="text-sm font-medium text-[#212B3A]">Confirm New Password</label>
+        <input
+          id="confirm-password"
+          type="password"
+          autocomplete="new-password"
+          [value]="confirmPassword()"
+          (input)="updateConfirmPassword($event)"
+          class="mt-1.5 w-full rounded-md border px-3 py-2 text-sm text-[#111827] outline-none transition-colors duration-200 focus:border-[#E8A33D] focus:ring-2 focus:ring-[#E8A33D]/25"
+          [ngClass]="confirmPassword().length > 0 && !passwordsMatch() ? 'border-[#D64545]' : 'border-[#D1D5DB]'"
+        />
+        @if (confirmPassword().length > 0 && !passwordsMatch()) {
+          <p class="mt-1.5 text-xs text-[#D64545]">Passwords don't match.</p>
+        }
+      </div>
+
+      <ul class="space-y-2">
+        @for (rule of passwordChecklist(); track rule.label) {
+          <li
+            class="flex items-center gap-2 text-sm"
+            [ngClass]="rule.met ? 'text-[#10B981]' : 'text-[#6B7280]'"
+          >
+            <span class="check-icon">
+              @if (rule.met) {
+                <svg
+                  class="check-pop"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              } @else {
+                <span class="block h-3 w-3 rounded-full border-2 border-current"></span>
+              }
+            </span>
+            {{ rule.label }}
+          </li>
+        }
+      </ul>
+
+      <button
+        type="submit"
+        [disabled]="!canSubmitPassword()"
+        class="btn-press rounded-[10px] bg-[#212B3A] px-5 py-2.5 text-sm font-medium text-white transition-opacity duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        {{ isUpdatingPassword() ? 'Updating…' : 'Update Password' }}
+      </button>
+    </form>
+  </section>
+
+  <!-- Two-Factor Authentication -->
+  <section class="mb-6 rounded-[10px] border border-[#D1D5DB] bg-white p-6">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 class="flex items-center gap-2 text-base font-semibold text-[#111827]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8A33D" stroke-width="2">
+            <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z" stroke-linejoin="round" />
+          </svg>
+          Two-Factor Authentication
+        </h2>
+        <p class="mt-1 text-sm text-[#6B7280]">
+          Add additional security to your account using two-factor authentication.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        role="switch"
+        [attr.aria-checked]="is2faEnabled()"
+        (click)="toggle2fa()"
+        class="flex shrink-0 items-center gap-2"
+      >
+        <span class="toggle-rail" [ngClass]="is2faEnabled() ? 'toggle-rail--on' : ''">
+          <span class="toggle-thumb" [ngClass]="is2faEnabled() ? 'toggle-thumb--on' : ''"></span>
+        </span>
+        <span class="text-sm font-medium text-[#212B3A]">{{ is2faEnabled() ? 'Enabled' : 'Disabled' }}</span>
+      </button>
+    </div>
+
+    @if (is2faEnabled()) {
+      <div class="mt-5 flex items-center justify-between gap-4 rounded-md border border-[#D1D5DB] bg-[#F3F4F6] px-4 py-3">
+        <div class="flex items-center gap-3">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#44474C" stroke-width="2">
+            <rect x="7" y="2" width="10" height="20" rx="2" />
+            <path d="M11 18h2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <p class="text-sm font-medium text-[#111827]">Authenticator App</p>
+            <p class="text-xs text-[#6B7280]">Configured on iPhone 13 Pro</p>
+          </div>
+        </div>
+        <div class="flex shrink-0 gap-2">
+          <button
+            type="button"
+            class="btn-press rounded-md border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#212B3A] hover:bg-[#F3F4F6]"
+          >
+            Reconfigure
+          </button>
+          <button
+            type="button"
+            (click)="requestTestCode()"
+            class="btn-press flex items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#212B3A] hover:bg-[#F3F4F6]"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            Test Code
+          </button>
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Linked Sign-in Methods -->
+  <section class="rounded-[10px] border border-[#D1D5DB] bg-white p-6">
+    <h2 class="flex items-center gap-2 text-base font-semibold text-[#111827]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1" stroke-linecap="round" />
+        <path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1" stroke-linecap="round" />
+      </svg>
+      Linked Sign-in Methods
+    </h2>
+    <p class="mt-1 text-sm text-[#6B7280]">Manage alternative ways to sign in to your account.</p>
+
+    <div class="mt-5 divide-y divide-[#D1D5DB] rounded-md border border-[#D1D5DB]">
+      @for (account of linkedAccounts(); track account.provider) {
+        <div class="flex items-center justify-between gap-4 px-4 py-3.5">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#E5E7EB] text-sm font-semibold text-[#212B3A]">
+              {{ account.provider === 'google' ? 'G' : 'M' }}
+            </span>
+            <div>
+              <p class="flex items-center gap-2 text-sm font-medium text-[#111827]">
+                {{ account.label }}
+                @if (account.connected) {
+                  <span class="rounded-full bg-[#10B981]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#10B981]">
+                    Connected
+                  </span>
+                }
+              </p>
+              <p class="text-xs text-[#6B7280]">{{ account.email ?? 'Not connected' }}</p>
+            </div>
+          </div>
+
+          @if (account.connected) {
+            @if (isSoleSignInMethod(account)) {
+              <span
+                class="text-right text-xs text-[#6B7280]"
+                title="Add another sign-in method before removing this one"
+              >
+                Only sign-in method
+              </span>
+            } @else {
+              <button
+                type="button"
+                (click)="removeAccount(account.provider)"
+                class="text-sm font-medium text-[#D64545] hover:underline"
+              >
+                Remove
+              </button>
+            }
+          } @else {
+            <button
+              type="button"
+              (click)="connectAccount(account.provider)"
+              class="btn-press rounded-md border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#212B3A] hover:bg-[#F3F4F6]"
+            >
+              Connect
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</div>
