@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { SettingsService, SettingsDto } from '../../../core/services/Settings.Service';
 
 interface LinkedAccount {
   provider: string;
@@ -21,16 +22,15 @@ interface PasswordRule {
 @Component({
   selector: 'app-security-settings',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './settings.html',
   styleUrl: './settings.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SecuritySettingsComponent {
+export class SecuritySettingsComponent implements OnInit {
   // Account overview — swap for a real AccountService lookup once wired up
-  readonly userId = 'usr_98aXb2Q1';
-  readonly email = 'admin@neutraloperator.io';
-  readonly role = 'System Admin';
+  readonly userId = signal('');
+  readonly email = signal('');
   readonly lastLogin = 'Today at 09:42 AM (IP: 192.168.1.1)';
   submitted = signal(false);
   loading = signal(false);
@@ -45,13 +45,49 @@ export class SecuritySettingsComponent {
     return this.requestForm.controls;
   }
 
+  private settingsService = inject(SettingsService);
+
+  ngOnInit(): void {
+    
+    this.settingsService.GetSettings().subscribe(
+      {
+        next: (res) => {
+          this.userId.set(res.returnedTenantID);
+          this.email.set(res.emailAddress);
+          this.is2faEnabled.set(res.is2FAEnabled);
+        }
+      }
+    );
+  }
+
+  // --- Reset password -----
+  onSubmit() {
+
+  }
  
   // --- Two-factor authentication ---
-  readonly is2faEnabled = signal(true);
+  readonly is2faEnabled = signal(false);
 
   toggle2fa(): void {
-    this.is2faEnabled.update((enabled) => !enabled);
-    // TODO: POST /api/tenant/2fa/toggle
+    if(!this.is2faEnabled()){
+      this.settingsService.Enable2FA().subscribe({
+        next: (res) => 
+        {
+          console.log("Enable 2FA", res);
+          this.is2faEnabled.update((enabled) => !enabled);
+        }
+      });
+    }
+    else{
+      this.settingsService.Disable2FA().subscribe({
+        next: (res) => 
+        {
+          console.log("Disable 2FA", res);
+          this.is2faEnabled.update((enabled) => !enabled);
+        }
+      });
+    }
+
   }
 
   // input or fetched from tenant record — method-aware, not hardcoded

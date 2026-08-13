@@ -20,13 +20,13 @@
       <div>
         <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">User ID</p>
         <p class="mt-1.5 rounded-md border border-[#D1D5DB] bg-[#F3F4F6] px-3 py-2 font-mono text-sm text-[#111827]">
-          {{ userId }}
+          {{ userId() }}
         </p>
       </div>
       <div>
         <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Email Address</p>
         <p class="mt-1.5 rounded-md border border-[#D1D5DB] bg-[#F3F4F6] px-3 py-2 text-sm text-[#111827]">
-          {{ email }}
+          {{ email() }}
         </p>
       </div>
       <div>
@@ -72,6 +72,7 @@
               type="email"
               formControlName="email"
               placeholder="operator@tenant.com"
+              value="{{ email() }}"
               style="padding-left: 36px;"
               class="form-input w-full h-[33px] pl-[38px] pr-3 rounded-[7.5px] border border-gray-300 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#212B3A]/20 focus:border-[#212B3A]/40"
             />
@@ -131,7 +132,7 @@
   <div class="mt-5 rounded-md border border-[#D1D5DB] bg-[#F3F4F6] px-4 py-3">
     <div class="flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        @if (methodIcon() === 'email') {
+        @if (methodIcon() === 'mail') {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#44474C" stroke-width="2">
             <rect x="2" y="4" width="20" height="16" rx="2" />
             <path d="M2 6l10 7 10-7" stroke-linecap="round" />

@@ -29,7 +29,7 @@ router.get("/", async (req, res, next) => {
         [signatureHeaderName]: hmac.signature,
       },
     });
-
+    console.log("Result Settings: ", data);
     res.json(data);
   } catch (err) { next(err); }
 });

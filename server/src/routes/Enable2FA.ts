@@ -10,7 +10,7 @@ router.post("/", async (req, res, next ) => {
     const hmac = HMACsign('/api/tenant/Enable2FA', JSON.stringify(req.body));
     
     try {
-    const { data } = await apiClient.post('/api/tenant/Enable2FA', {
+    const { data } = await apiClient.post('/api/tenant/Enable2FA', req.body, {
       headers: { 
         Authorization: `Bearer ${token}`,
         [timestampHeaderName]: hmac.timestamp,
