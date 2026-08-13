@@ -93,3 +93,33 @@
     transition: none !important;
   }
 }
+
+.test-reveal {
+  animation: reveal 350ms cubic-bezier(.22,1,.36,1);
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.test-success svg {
+  animation: pop 400ms cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes pop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.test-shake {
+  animation: shake 300ms cubic-bezier(.22,1,.36,1);
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-4px); }
+  75%      { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .test-reveal, .test-success svg, .test-shake { animation: none; }
+}

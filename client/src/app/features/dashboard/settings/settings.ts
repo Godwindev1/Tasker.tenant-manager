@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormBuilder, Validators } from '@angular/forms';
 
 interface LinkedAccount {
-  provider: 'google' | 'microsoft';
+  provider: string;
   label: string;
   email: string | null;
   connected: boolean;
@@ -12,6 +13,10 @@ interface PasswordRule {
   label: string;
   met: boolean;
 }
+
+  type TwoFaMethod = 'email' | 'authenticator';
+  type TestState = 'idle' | 'sending' | 'awaiting' | 'verifying' | 'success' | 'error';
+
 
 @Component({
   selector: 'app-security-settings',
@@ -27,63 +32,20 @@ export class SecuritySettingsComponent {
   readonly email = 'admin@neutraloperator.io';
   readonly role = 'System Admin';
   readonly lastLogin = 'Today at 09:42 AM (IP: 192.168.1.1)';
+  submitted = signal(false);
+  loading = signal(false);
+  errorMessage = signal<string | null>(null);
 
-  // --- Change password ---
-  readonly currentPassword = signal('');
-  readonly newPassword = signal('');
-  readonly confirmPassword = signal('');
-  readonly isUpdatingPassword = signal(false);
+  private fb = inject(FormBuilder);  
+  requestForm = this.fb.group({
+    email: ['', [Validators.required, Validators.email]],
+  });
 
-  readonly hasMinLength = computed(() => this.newPassword().length >= 12);
-  readonly hasUppercase = computed(() => /[A-Z]/.test(this.newPassword()));
-  readonly hasSpecialChar = computed(() => /[^A-Za-z0-9]/.test(this.newPassword()));
-
-  readonly isNewPasswordValid = computed(
-    () => this.hasMinLength() && this.hasUppercase() && this.hasSpecialChar(),
-  );
-
-  readonly passwordsMatch = computed(
-    () => this.confirmPassword().length > 0 && this.newPassword() === this.confirmPassword(),
-  );
-
-  readonly canSubmitPassword = computed(
-    () =>
-      this.currentPassword().length > 0 &&
-      this.isNewPasswordValid() &&
-      this.passwordsMatch() &&
-      !this.isUpdatingPassword(),
-  );
-
-  readonly passwordChecklist = computed<PasswordRule[]>(() => [
-    { label: 'Minimum 12 characters', met: this.hasMinLength() },
-    { label: 'At least one uppercase character', met: this.hasUppercase() },
-    { label: 'At least one special character', met: this.hasSpecialChar() },
-  ]);
-
-  updateCurrentPassword(event: Event): void {
-    this.currentPassword.set((event.target as HTMLInputElement).value);
+  get f() {
+    return this.requestForm.controls;
   }
 
-  updateNewPassword(event: Event): void {
-    this.newPassword.set((event.target as HTMLInputElement).value);
-  }
-
-  updateConfirmPassword(event: Event): void {
-    this.confirmPassword.set((event.target as HTMLInputElement).value);
-  }
-
-  submitPasswordUpdate(): void {
-    if (!this.canSubmitPassword()) return;
-    this.isUpdatingPassword.set(true);
-    // TODO: wire to the real password-change endpoint (mirrors the ApiKeysService pattern)
-    setTimeout(() => {
-      this.isUpdatingPassword.set(false);
-      this.currentPassword.set('');
-      this.newPassword.set('');
-      this.confirmPassword.set('');
-    }, 600);
-  }
-
+ 
   // --- Two-factor authentication ---
   readonly is2faEnabled = signal(true);
 
@@ -92,8 +54,37 @@ export class SecuritySettingsComponent {
     // TODO: POST /api/tenant/2fa/toggle
   }
 
-  requestTestCode(): void {
-    // TODO: reuses the OTP-send pattern from the 2FA challenge screen
+  // input or fetched from tenant record — method-aware, not hardcoded
+  twoFaMethod = input<TwoFaMethod>('email');
+
+  testState = signal<TestState>('idle');
+  testCode = signal('');
+  testError = signal<string | null>(null);
+
+  methodIcon = computed(() => this.twoFaMethod() === 'email' ? 'mail' : 'device');
+  methodLabel = computed(() => this.twoFaMethod() === 'email' ? 'Email Code' : 'Authenticator App');
+
+  requestTestCode() {
+    this.testState.set('sending');
+    this.testError.set(null);
+    //this.authService.sendTestCode().subscribe({
+    //  next: () => this.testState.set('awaiting'),
+    //  error: () => { this.testState.set('error'); this.testError.set('Could not send code. Try again.'); }
+    //});
+  }
+
+  verifyTestCode() {
+    this.testState.set('verifying');
+    //this.authService.verifyTestCode(this.testCode()).subscribe({
+    //  next: () => this.testState.set('success'),
+    //  error: () => { this.testState.set('error'); this.testError.set('Incorrect code.'); }
+    //});
+  }
+
+  resetTest() {
+    this.testState.set('idle');
+    this.testCode.set('');
+    this.testError.set(null);
   }
 
   // --- Linked sign-in methods ---
@@ -104,7 +95,7 @@ export class SecuritySettingsComponent {
       email: 'admin@neutraloperator.io',
       connected: true,
     },
-    { provider: 'microsoft', label: 'Microsoft Entra ID', email: null, connected: false },
+    { provider: 'Email Login', label: 'Email + password ', email: null, connected: false },
   ]);
 
   readonly connectedCount = computed(
