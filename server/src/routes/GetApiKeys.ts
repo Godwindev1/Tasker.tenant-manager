@@ -30,7 +30,6 @@ router.get("/", async (req, res, next ) => {
         Authorization: `Bearer ${token}`,
         [timestampHeaderName]: hmac.timestamp,
         [signatureHeaderName]: hmac.signature,
-        authorization: `Bearer ${req.session.jwt}`
       },
     
     });
