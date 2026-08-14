@@ -12,12 +12,8 @@ interface LinkedAccount {
   connected: boolean;
 }
 
-interface PasswordRule {
-  label: string;
-  met: boolean;
-}
 
-  type TwoFaMethod = 'email' | 'authenticator';
+  type TwoFaMethod = 'email';
   type TestState = 'idle' | 'sending' | 'awaiting' | 'verifying' | 'success' | 'error';
 
 
@@ -30,7 +26,6 @@ interface PasswordRule {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SecuritySettingsComponent implements OnInit {
-  // Account overview — swap for a real AccountService lookup once wired up
   readonly userId = signal('');
   readonly email = signal('');
   readonly lastLogin = signal('');
@@ -80,7 +75,6 @@ export class SecuritySettingsComponent implements OnInit {
     this.loading.set(true);
     this.errorMessage.set(null);
 
-    // TODO: point at the real endpoint, e.g. this.authservice.requestPasswordReset(email)
     this.authService.ForgotPassword(this.f.email.value ?? "")
     .subscribe(
       {
@@ -115,9 +109,7 @@ export class SecuritySettingsComponent implements OnInit {
 
   }
 
-  // input or fetched from tenant record — method-aware, not hardcoded
   twoFaMethod = input<TwoFaMethod>('email');
-
   testState = signal<TestState>('idle');
   testCode = signal('');
   testError = signal<string | null>(null);
