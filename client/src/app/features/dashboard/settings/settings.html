@@ -129,7 +129,7 @@
         role="switch"
         [attr.aria-checked]="is2faEnabled()"
         (click)="toggle2fa()"
-        class="flex shrink-0 items-center gap-2"
+        class="flex shrink-0 items-center gap-2 hover:cursor-pointer"
       >
         <span class="toggle-rail" [ngClass]="is2faEnabled() ? 'toggle-rail--on' : ''">
           <span class="toggle-thumb" [ngClass]="is2faEnabled() ? 'toggle-thumb--on' : ''"></span>
@@ -147,7 +147,7 @@
             <path d="M2 6l10 7 10-7" stroke-linecap="round" />
           </svg>        
         <div>
-          <p class="text-sm font-medium text-[#111827]">{{ methodLabel() }}</p>
+          <p class="text-sm font-medium text-[#111827]">Email Code</p>
           <p class="text-xs text-[#6B7280]">
             'Codes sent to your account email'
           </p>
@@ -158,7 +158,7 @@
           type="button"
           [disabled]="testState() === 'sending'"
           (click)="testState() === 'idle' || testState() === 'error' ? requestTestCode() : resetTest()"
-          class="btn-press flex items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#212B3A] hover:bg-[#F3F4F6] disabled:opacity-50"
+          class="btn-press flex items-center gap-1 rounded-md border border-[#D1D5DB]  bg-white px-3 py-1.5 text-xs font-medium text-[#212B3A] hover:cursor-pointer hover:bg-[#F3F4F6] disabled:opacity-50"
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
           {{ testState() === 'idle' || testState() === 'error' ? 'Test Code' : 'Cancel' }}
@@ -187,7 +187,7 @@
                 type="button"
                 [disabled]="testCode().length !== 6"
                 (click)="verifyTestCode()"
-                class="btn-press rounded-md bg-[#E8A33D] px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40"
+                class="btn-press rounded-md bg-[#E8A33D] px-3 py-1.5 text-xs hover:cursor-pointer font-medium text-white disabled:opacity-40"
               >
                 Verify
               </button>

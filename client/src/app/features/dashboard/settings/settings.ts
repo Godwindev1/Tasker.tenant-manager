@@ -122,24 +122,22 @@ export class SecuritySettingsComponent implements OnInit {
   testCode = signal('');
   testError = signal<string | null>(null);
 
-  methodIcon = computed(() => this.twoFaMethod() === 'email' ? 'mail' : 'device');
-  methodLabel = computed(() => this.twoFaMethod() === 'email' ? 'Email Code' : 'Authenticator App');
 
   requestTestCode() {
     this.testState.set('sending');
     this.testError.set(null);
-    //this.authService.sendTestCode().subscribe({
-    //  next: () => this.testState.set('awaiting'),
-    //  error: () => { this.testState.set('error'); this.testError.set('Could not send code. Try again.'); }
-    //});
+    this.authService.SendTestCode2FA().subscribe({
+      next: () => this.testState.set('awaiting'),
+      error: () => { this.testState.set('error'); this.testError.set('Could not send code. Try again.'); }
+    });
   }
 
   verifyTestCode() {
     this.testState.set('verifying');
-    //this.authService.verifyTestCode(this.testCode()).subscribe({
-    //  next: () => this.testState.set('success'),
-    //  error: () => { this.testState.set('error'); this.testError.set('Incorrect code.'); }
-    //});
+    this.authService.VerifyTestCode2FA(this.testCode()).subscribe({
+      next: () => this.testState.set('success'),
+      error: () => { this.testState.set('error'); this.testError.set('Incorrect code.'); }
+    });
   }
 
   resetTest() {

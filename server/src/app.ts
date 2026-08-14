@@ -22,6 +22,8 @@ import ApiKeyGenerate from './routes/GenerateApiKey'
 import GetApiKeys from './routes/GetApiKeys'
 import GetSettings from './routes/GetSettings'
 import RevokeApiKey from './routes/RevokeAPiKey'
+import Send2FATest from './routes/Send2FATest'
+import Verify2FATest from './routes/Verify2FATest';
 import morgan from 'morgan';
 import { sessionMiddleware } from './middleware/SessionConfig';
 import { requireFreshToken } from './middleware/RequireRefreshToken';
@@ -43,6 +45,8 @@ app.use('/api/tenant/google-setup', Googlesetup);
 app.use('/api/tenant/exchange-code', ExchangeCode);
 app.use('/api/tenant/Enable2FA', AuthRequired, requireFreshToken, Enable2FA);
 app.use('/api/tenant/Disable2FA', AuthRequired, requireFreshToken, Disable2FA);
+app.use('/api/tenant/send-2fa-test', AuthRequired, requireFreshToken, Send2FATest);
+app.use('/api/tenant/verify-2fa-test', AuthRequired, requireFreshToken, Verify2FATest);
 app.use('/api/tenant/Send2FA', Send2FA);
 app.use('/api/tenant/Verify2FA', Verify2FA);
 

@@ -80,6 +80,16 @@ export class AuthService {
       });
    }
 
+   SendTestCode2FA() {
+   return this.http.post<{ message: string }>("http://localhost:4000/api/tenant/send-2fa-test", {});
+   }
+ 
+   VerifyTestCode2FA(Code: string) {
+     return this.http.post<{ verified: boolean }>("http://localhost:4000/api/tenant/verify-2fa-test", {
+       Code: Code,
+     });
+   }
+
 
    ForgotPassword(Email: string )
    {
