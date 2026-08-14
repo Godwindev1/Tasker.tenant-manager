@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SettingsService, SettingsDto } from '../../../core/services/Settings.Service';
 import { DatePipe } from '@angular/common';
+import { AuthService } from '../../../core/services/auth.service';
 
 interface LinkedAccount {
   provider: string;
@@ -48,6 +49,7 @@ export class SecuritySettingsComponent implements OnInit {
   }
 
   private settingsService = inject(SettingsService);
+  private authService = inject(AuthService);
 
   ngOnInit(): void {
     
@@ -59,6 +61,10 @@ export class SecuritySettingsComponent implements OnInit {
           this.is2faEnabled.set(res.is2FAEnabled);
           this.LastIP.set(res.lastLoginIp ?? 'SHIT');
           this.lastLogin.set(res.lastLoginAt + 'Z');
+
+          this.requestForm.patchValue({
+            email: res.emailAddress
+          });
         }
       }
     );
@@ -66,7 +72,22 @@ export class SecuritySettingsComponent implements OnInit {
 
   // --- Reset password -----
   onSubmit() {
+    if (this.requestForm.invalid) {
+      this.requestForm.markAllAsTouched();
+      return;
+    }
 
+    this.loading.set(true);
+    this.errorMessage.set(null);
+
+    // TODO: point at the real endpoint, e.g. this.authservice.requestPasswordReset(email)
+    this.authService.ForgotPassword(this.f.email.value ?? "")
+    .subscribe(
+      {
+        next: () => { this.loading.set(false); this.submitted.set(true);  setTimeout(() => this.submitted.set(false), 3000);},
+        error: (err) => { this.loading.set(false); this.errorMessage.set('Too many requests for this account. Try again shortly'); },
+      }
+    );
   }
  
   // --- Two-factor authentication ---

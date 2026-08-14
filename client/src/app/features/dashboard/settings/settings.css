@@ -123,3 +123,51 @@
 @media (prefers-reduced-motion: reduce) {
   .test-reveal, .test-success svg, .test-shake { animation: none; }
 }
+
+
+.reset-btn {
+  transition: transform 200ms cubic-bezier(.22,1,.36,1);
+}
+.reset-btn:not(:disabled):active {
+  transform: scale(.97);
+}
+
+/* Sending: breathing pulse + spinner, sprint curve */
+.btn-sending {
+  animation: btn-pulse 1.1s cubic-bezier(.22,1,.36,1) infinite;
+}
+@keyframes btn-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.015); }
+}
+.spinner-ring {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Sent: settle bounce on button + pop-in check, bounce curve */
+.btn-sent {
+  animation: btn-settle 400ms cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes btn-settle {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.check-pop {
+  animation: check-pop 400ms cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes check-pop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sending, .btn-sent, .check-pop, .spinner-ring { animation: none; }
+}
