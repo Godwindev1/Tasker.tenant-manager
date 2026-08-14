@@ -13,6 +13,8 @@ interface SettingsReturnDto {
   returnedTenantID: string;
   is2FAEnabled: boolean;
   signInMethods: SignInMethodStatusDto[];
+  LastLoginAt: string
+  LastLoginIp?: string;
 }
 
 const router = Router();

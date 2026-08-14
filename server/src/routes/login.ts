@@ -44,7 +44,8 @@ router.post("/", async (req, res, next ) => {
     const { data } = await apiClient.post<LoginResponse>('/api/tenant/login', req.body, {
       headers: { 
         [timestampHeaderName]: hmac.timestamp,
-        [signatureHeaderName]: hmac.signature
+        [signatureHeaderName]: hmac.signature,
+        'X-Forwarded-For': req.ip,
       },
     
     });

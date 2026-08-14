@@ -32,7 +32,8 @@ router.post("/", async (req, res, next ) => {
     const { data } = await apiClient.post<VerificationResponse>('/api/tenant/verify-2fa', req.body, {
       headers: { 
         [timestampHeaderName]: hmac.timestamp,
-        [signatureHeaderName]: hmac.signature
+        [signatureHeaderName]: hmac.signature,
+        'X-Forwarded-For': req.ip,
       },
     
     });

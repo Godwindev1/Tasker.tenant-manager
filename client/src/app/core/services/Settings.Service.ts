@@ -12,6 +12,8 @@ export interface SettingsDto {
   returnedTenantID: string;
   is2FAEnabled: boolean;
   signInMethods: SignInMethodStatusDto[];
+  lastLoginAt: string
+  lastLoginIp?: string;
 }
 
 @Injectable({ providedIn: 'root' })

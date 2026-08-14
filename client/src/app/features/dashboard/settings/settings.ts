@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, OnDestroy,
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SettingsService, SettingsDto } from '../../../core/services/Settings.Service';
+import { DatePipe } from '@angular/common';
 
 interface LinkedAccount {
   provider: string;
@@ -22,7 +23,7 @@ interface PasswordRule {
 @Component({
   selector: 'app-security-settings',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, DatePipe],
   templateUrl: './settings.html',
   styleUrl: './settings.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,7 +32,8 @@ export class SecuritySettingsComponent implements OnInit {
   // Account overview — swap for a real AccountService lookup once wired up
   readonly userId = signal('');
   readonly email = signal('');
-  readonly lastLogin = 'Today at 09:42 AM (IP: 192.168.1.1)';
+  readonly lastLogin = signal('');
+  readonly LastIP = signal<string>('');
   submitted = signal(false);
   loading = signal(false);
   errorMessage = signal<string | null>(null);
@@ -55,6 +57,8 @@ export class SecuritySettingsComponent implements OnInit {
           this.userId.set(res.returnedTenantID);
           this.email.set(res.emailAddress);
           this.is2faEnabled.set(res.is2FAEnabled);
+          this.LastIP.set(res.lastLoginIp ?? 'SHIT');
+          this.lastLogin.set(res.lastLoginAt + 'Z');
         }
       }
     );
