@@ -10,6 +10,7 @@ interface LinkedAccount {
   label: string;
   email: string | null;
   connected: boolean;
+  Icon: string;
 }
 
 
@@ -60,6 +61,15 @@ export class SecuritySettingsComponent implements OnInit {
           this.requestForm.patchValue({
             email: res.emailAddress
           });
+
+          //Must use the same Email
+          res.signInMethods.map((value, index) => {
+            this.linkedAccounts().push(
+              {provider: value.method, label: value.method, Icon: value.method.slice(0, 1).toLocaleUpperCase(), connected: value.isConnected, email: value.isConnected ? res.emailAddress : '' } 
+            )
+          })
+
+
         }
       }
     );
@@ -139,15 +149,7 @@ export class SecuritySettingsComponent implements OnInit {
   }
 
   // --- Linked sign-in methods ---
-  readonly linkedAccounts = signal<LinkedAccount[]>([
-    {
-      provider: 'google',
-      label: 'Google Account',
-      email: 'admin@neutraloperator.io',
-      connected: true,
-    },
-    { provider: 'Email Login', label: 'Email + password ', email: null, connected: false },
-  ]);
+  readonly linkedAccounts = signal<LinkedAccount[]>([]);
 
   readonly connectedCount = computed(
     () => this.linkedAccounts().filter((account) => account.connected).length,
@@ -166,8 +168,10 @@ export class SecuritySettingsComponent implements OnInit {
     );
   }
 
-  connectAccount(_provider: LinkedAccount['provider']): void {
-    // TODO: for Google this must be a real navigation (BFF res.redirect), not a fetch —
-    // the OAuth correlation cookie has to be held by the browser, not the Node process.
+  connectAccount(_provider: string): void {
+    if(_provider === 'google' )
+    {
+      window.location.href = 'http://localhost:4000/api/tenant/link';
+    }
   }
 }
