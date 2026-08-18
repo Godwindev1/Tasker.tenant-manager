@@ -10,6 +10,7 @@ interface SignInMethodStatusDto {
 
 interface SettingsReturnDto {
   emailAddress: string;
+  emailVerified: boolean
   returnedTenantID: string;
   is2FAEnabled: boolean;
   signInMethods: SignInMethodStatusDto[];

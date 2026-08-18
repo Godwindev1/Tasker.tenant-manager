@@ -9,17 +9,17 @@ const router = Router();
 router.post("/", async (req, res, next ) => {
 
     console.log(`Path:${apiClient.defaults.baseURL}`);
-    const hmac = HMACsign('/api/tenant/Resend-Verification-mail', JSON.stringify(req.body));
-    
-     const { UserEmail } = req.query;
+    const hmac = HMACsign('/api/tenant/send-verification-otp', '{}');
+     const { UserEmail } = req.body;
 
     try {
     //remove body since enbdpoint does not need it 
-    const { data } = await apiClient.post('/api/tenant/Resend-Verification-mail', {
+    const { data } = await apiClient.post('/api/tenant/send-verification-otp', '{}', {
       params: {
         UserEmail: UserEmail
       },
       headers: { 
+        Authorization: `Bearer ${req.session.jwt}`,
         [timestampHeaderName]: hmac.timestamp,
         [signatureHeaderName]: hmac.signature
       },

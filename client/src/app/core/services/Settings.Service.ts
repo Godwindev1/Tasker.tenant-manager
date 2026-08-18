@@ -9,6 +9,7 @@ export interface SignInMethodStatusDto {
 
 export interface SettingsDto {
   emailAddress: string;
+  emailVerified: boolean;
   returnedTenantID: string;
   is2FAEnabled: boolean;
   signInMethods: SignInMethodStatusDto[];
@@ -45,4 +46,18 @@ export class SettingsService {
     Toggle2FA(currentlyEnabled: boolean) {
     return currentlyEnabled ? this.Disable2FA() : this.Enable2FA();
     }
+
+
+    sendVerificationMail(email: string) {
+      return this.http.post(`http://localhost:4000/api/tenant/SendVerificationMail`, {UserEmail: email});
+    } 
+
+    VerifyEmail(code: string)
+    {
+       return this.http.post<{ verified: boolean }>("http://localhost:4000/api/tenant/ConfirmEmail", {
+       Code: code,
+     });
+    }
+
+
 }

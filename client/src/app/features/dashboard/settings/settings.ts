@@ -28,16 +28,65 @@ interface LinkedAccount {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SecuritySettingsComponent implements OnInit {
+// --- Email verification ---
+verifyLoading = signal(false);
+verifySubmitted = signal(false);
+verifyErrorMessage = signal<string | null>(null);
+isVerified = signal(false); // set from user profile/session on init
 
-  verifyLoading = signal(false);
-  verifySubmitted = signal(false);
-  verifyErrorMessage = signal<string | null>(null);
-  isVerified = signal(false); // set from user profile/session on init
-    
-  onVerifySubmit()
-  {
+verifyCode = signal('');
+verifyCodeState = signal<'idle' | 'verifying' | 'error'>('idle');
+verifyCodeError = signal<string | null>(null);
 
+onVerifySubmit(): void {
+  if (this.verifyForm.invalid) {
+    this.verifyForm.markAllAsTouched();
+    return;
   }
+
+  this.verifyLoading.set(true);
+  this.verifyErrorMessage.set(null);
+
+  this.settingsService.sendVerificationMail(this.email()).subscribe({
+    next: () => {
+      this.verifyLoading.set(false);
+      this.verifySubmitted.set(true);
+    },
+    error: (err) => {
+      this.verifyLoading.set(false);
+      this.verifyErrorMessage.set(
+        err?.error?.message ?? 'Could not send verification email. Please try again.'
+      );
+    }
+  });
+}
+
+submitVerifyCode(): void {
+  this.verifyCodeState.set('verifying');
+  this.verifyCodeError.set(null);
+
+  this.settingsService.VerifyEmail(this.verifyCode()).subscribe({
+    next: (res) => {
+      if (res.verified) {
+        this.isVerified.set(true);
+      } else {
+        this.verifyCodeState.set('error');
+        this.verifyCodeError.set('Incorrect code.');
+      }
+    },
+    error: () => {
+      this.verifyCodeState.set('error');
+      this.verifyCodeError.set('Incorrect or expired code.');
+    }
+  });
+}
+
+resendVerifyCode(): void {
+  this.verifySubmitted.set(false);
+  this.verifyCode.set('');
+  this.verifyCodeState.set('idle');
+  this.verifyCodeError.set(null);
+}
   
   readonly userId = signal('');
   readonly email = signal('');
@@ -81,10 +130,16 @@ export class SecuritySettingsComponent implements OnInit {
           this.is2faEnabled.set(res.is2FAEnabled);
           this.LastIP.set(res.lastLoginIp ?? 'SHIT');
           this.lastLogin.set(res.lastLoginAt + 'Z');
+          this.isVerified.set(res.emailVerified ?? false);
 
           this.requestForm.patchValue({
             email: res.emailAddress
           });
+
+          this.verifyForm.patchValue({
+            email: res.emailAddress
+          });
+
 
           //Must use the same Email
           res.signInMethods.map((value, index) => {
