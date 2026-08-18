@@ -25,6 +25,8 @@ import RevokeApiKey from './routes/RevokeAPiKey'
 import Send2FATest from './routes/Send2FATest'
 import Verify2FATest from './routes/Verify2FATest';
 import GoogleLinkInit from './routes/Google-Link'
+import RemoveGoogle from './routes/RemoveGoogle'
+import PasswordLinkRouter from './routes/SettingPasswordLink'
 import morgan from 'morgan';
 import { sessionMiddleware } from './middleware/SessionConfig';
 import { requireFreshToken } from './middleware/RequireRefreshToken';
@@ -61,7 +63,9 @@ app.use('/api/tenant/Api-keys/generate', AuthRequired, requireFreshToken, ApiKey
 app.use('/api/tenant/Api-keys/GetKeys', AuthRequired, requireFreshToken, GetApiKeys );
 app.use('/api/tenant/Api-keys', AuthRequired, requireFreshToken, RevokeApiKey );
 app.use('/api/tenant/Settings', AuthRequired, requireFreshToken, GetSettings );
-app.use('/api/tenant/link', AuthRequired, requireFreshToken, GoogleLinkInit );
+app.use('/api/tenant/Google/link', AuthRequired, requireFreshToken, GoogleLinkInit );
+app.use('/api/tenant/Google/remove', AuthRequired, requireFreshToken, RemoveGoogle );
+app.use('/api/tenant/Password', AuthRequired, requireFreshToken, PasswordLinkRouter );
 
 app.use(errorHandler);
 export default app;

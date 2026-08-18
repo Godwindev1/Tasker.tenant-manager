@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SettingsService, SettingsDto } from '../../../core/services/Settings.Service';
 import { DatePipe } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
@@ -28,6 +28,17 @@ interface LinkedAccount {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SecuritySettingsComponent implements OnInit {
+
+  verifyLoading = signal(false);
+  verifySubmitted = signal(false);
+  verifyErrorMessage = signal<string | null>(null);
+  isVerified = signal(false); // set from user profile/session on init
+    
+  onVerifySubmit()
+  {
+
+  }
+  
   readonly userId = signal('');
   readonly email = signal('');
   readonly lastLogin = signal('');
@@ -42,6 +53,10 @@ export class SecuritySettingsComponent implements OnInit {
     email: ['', [Validators.required, Validators.email]],
   });
 
+  verifyForm =this.fb.group({
+    email: ['', [Validators.required, Validators.email]],
+  });
+;
   get f() {
     return this.requestForm.controls;
   }
@@ -172,15 +187,45 @@ export class SecuritySettingsComponent implements OnInit {
     const account = this.linkedAccounts().find((a) => a.provider === provider);
     if (!account || this.isSoleSignInMethod(account)) return; // guardrail: can't drop the only method
 
-    this.linkedAccounts.update((accounts) =>
-      accounts.map((a) => (a.provider === provider ? { ...a, connected: false, email: null } : a)),
-    );
+    if(provider === 'google' )
+    {
+      console.log("Remove Google ");
+      this.authService.RemoveGoogle().subscribe({
+        next: () => 
+        {
+          this.linkedAccounts.update((accounts) =>
+            accounts.map((a) => (a.provider === provider ? { ...a, connected: false, email: null } : a)),
+          );
+        }
+      });
+    }
+    else if (provider === 'password')
+    {
+      console.log("Remove Password ");
+      this.authService.RemovePasswordAccount().subscribe({
+        next: () => 
+        {
+          this.linkedAccounts.update((accounts) =>
+            accounts.map((a) => (a.provider === provider ? { ...a, connected: false, email: null } : a)),
+          );
+        }
+      });
+    }
+    
   }
 
   connectAccount(_provider: string): void {
     if(_provider === 'google' )
     {
-      window.location.href = 'http://localhost:4000/api/tenant/link';
+      window.location.href = 'http://localhost:4000/api/tenant/Google/link';
+    }
+    else if (_provider === 'password')
+    {
+      this.authService.AddPasswordAccount(this.email()).subscribe({
+        next: (res) => {
+
+        }
+      });
     }
   }
 }

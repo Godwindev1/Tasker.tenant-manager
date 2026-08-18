@@ -106,4 +106,20 @@ export class AuthService {
         NewPassword: NewPassword,      
       });
    }
+
+  RemoveGoogle()
+  {
+     return this.http.post("http://localhost:4000/api/tenant/Google/remove", {});
+  }
+
+  AddPasswordAccount(email: string)
+  {
+    return this.http.post("http://localhost:4000/api/tenant/Password/link-password", {email})
+  }
+
+  RemovePasswordAccount()
+  {
+    // /api/tenant/Password/remove-password
+    return this.http.post("http://localhost:4000/api/tenant/Password/remove-password", {});
+  }
 }
