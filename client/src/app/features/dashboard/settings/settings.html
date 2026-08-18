@@ -276,6 +276,10 @@
           }
         </div>
       }
+
+      @if (ConnectMethodErrorMessage()) {
+        <div class="error-list px-3 py-1.5">{{ ConnectMethodErrorMessage() }}</div>
+      }
     </div>
   </section>
 </div>

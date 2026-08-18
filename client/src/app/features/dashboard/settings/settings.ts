@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SettingsService, SettingsDto } from '../../../core/services/Settings.Service';
 import { DatePipe } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
+import { ActivatedRoute } from '@angular/router';
 
 interface LinkedAccount {
   provider: string;
@@ -34,6 +35,7 @@ export class SecuritySettingsComponent implements OnInit {
   submitted = signal(false);
   loading = signal(false);
   errorMessage = signal<string | null>(null);
+  ConnectMethodErrorMessage = signal<string | null>(null);
 
   private fb = inject(FormBuilder);  
   requestForm = this.fb.group({
@@ -46,9 +48,16 @@ export class SecuritySettingsComponent implements OnInit {
 
   private settingsService = inject(SettingsService);
   private authService = inject(AuthService);
+  private ActiveRoute = inject(ActivatedRoute);
 
   ngOnInit(): void {
-    
+    //Link Error is set by The Backend link Google Login
+    const LinkErrorCodes = ['Couldnt Access This Account', 'Email mismatch Between Google Account and Existing Tenant Account ', 'Already Linked', 'link Failed']
+    const Index = this.ActiveRoute.snapshot.queryParamMap.get('linkError')  ?? null;
+    this.ConnectMethodErrorMessage.set(
+      LinkErrorCodes[parseInt(Index ?? '-1')] ?? null
+    );
+
     this.settingsService.GetSettings().subscribe(
       {
         next: (res) => {

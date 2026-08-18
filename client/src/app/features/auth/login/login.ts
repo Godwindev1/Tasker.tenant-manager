@@ -34,6 +34,9 @@ export class TenantLoginComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    const EmailAddress = this.route.snapshot.queryParamMap.get('email') ?? "";
+    this.f.email.setValue(EmailAddress ?? "");
+
     this.routeSub = this.route.queryParams.subscribe(params => {
       const Result = (this.route.snapshot.queryParamMap.get("Failed") === 'true' && true) ?? false;
       this.UseInvalidCredentialsMessage.set(Result);
