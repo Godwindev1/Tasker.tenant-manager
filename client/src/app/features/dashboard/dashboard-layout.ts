@@ -49,10 +49,8 @@ export class ShellLayoutComponent {
   }
 
   onGenerateKey(payload: GenerateKeyPayload) {
-    const futureDate = new Date();
-    futureDate.setDate(futureDate.getDate() + 30);
     //EXPIRATION IS SET WITH PLACEOLDER VALUE UNTIL I FIX THE ISSUES WITH ITS TYPE FROM GENERATE-KEY-MODAL Aug 7th
-    this.KeysService.GenerateApiKey(payload.name, payload.environment, futureDate).subscribe(
+    this.KeysService.GenerateApiKey(payload.name, payload.environment,  payload.expiration).subscribe(
       {
         next: (res) => { 
           this.ApiKey.set(res.apiKey);

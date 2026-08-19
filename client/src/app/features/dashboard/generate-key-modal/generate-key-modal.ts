@@ -31,12 +31,29 @@ export class GenerateApiKeyModalComponent {
   }
 
   submit() {
-    if (!this.keyName().trim()) return;
-    this.generate.emit({
-      name: this.keyName().trim(),
-      environment: this.environment(),
-      expiration: this.expiration(),
-    });
+  if (!this.keyName().trim()) return;
+
+  const expirationValue = this.expiration();
+
+  let expiration: string | null = null;
+
+  if (expirationValue !== 'null') {
+    const futureDate = new Date();
+    futureDate.setDate(
+      futureDate.getDate() + Number(expirationValue)
+    );
+
+    expiration = futureDate.toISOString();
+  }
+
+  this.generate.emit({
+    name: this.keyName().trim(),
+    environment: this.environment(),
+    expiration
+  });
+
     this.visible.set(false);
   }
+
+ 
 }
