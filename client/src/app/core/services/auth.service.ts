@@ -122,4 +122,16 @@ export class AuthService {
     // /api/tenant/Password/remove-password
     return this.http.post("http://localhost:4000/api/tenant/Password/remove-password", {});
   }
+
+
+  sendVerificationMail(email: string) {
+    return this.http.post(`http://localhost:4000/api/tenant/SendVerificationMail`, {UserEmail: email});
+  } 
+  VerifyEmail(code: string)
+  {
+     return this.http.post<{ verified: boolean }>("http://localhost:4000/api/tenant/ConfirmEmail", {
+     Code: code,
+   });
+  }
+
 }
