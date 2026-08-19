@@ -101,7 +101,7 @@ function toApiKeyRow(dto: ApiKeyDto): ApiKeyRow {
 
 function mapStatus(dto: ApiKeyDto): KeyStatus {
   if (dto.isRevoked) return 'revoked';
-  if (isExpiringSoon(dto.expiryDate, EXPIRING_SOON_DAYS)) return 'expiring';
+  if (isExpiringSoon(dto.expiryDate, EXPIRING_SOON_DAYS) && dto.expiryDate) return 'expiring';
   return dto.keyPrefix.startsWith('sk_live_') ? 'live' : 'active';
 }
 
