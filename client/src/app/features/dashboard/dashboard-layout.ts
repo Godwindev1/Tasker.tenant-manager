@@ -5,6 +5,7 @@ import { GenerateApiKeyModalComponent, GenerateKeyPayload } from './generate-key
 import { KeyRevealComponent } from './key-reveal-modal/key-reveal-modal';
 import { ApiKeysService } from '../../core/services/ApiKeys.service';
 import { AuthService } from '../../core/services/auth.service';
+import { TabCommunicationService } from '../../core/common/TabService';
 
 /**
  * App shell: persistent sidebar + topbar around routed page content.
@@ -20,7 +21,8 @@ export class ShellLayoutComponent {
   private KeysService = inject(ApiKeysService); 
   isModalOpen = signal(false);
   isRevealOpen = signal(false);
-
+  
+  tabService = inject(TabCommunicationService);
   authService = inject(AuthService);
   ApiKey = signal("");
   generateModal = viewChild<GenerateApiKeyModalComponent>('generateModal');
@@ -49,7 +51,6 @@ export class ShellLayoutComponent {
   onGenerateKey(payload: GenerateKeyPayload) {
     const futureDate = new Date();
     futureDate.setDate(futureDate.getDate() + 30);
-    // wire to your BFF/API call here — I've scoped this to UI only
     //EXPIRATION IS SET WITH PLACEOLDER VALUE UNTIL I FIX THE ISSUES WITH ITS TYPE FROM GENERATE-KEY-MODAL Aug 7th
     this.KeysService.GenerateApiKey(payload.name, payload.environment, futureDate).subscribe(
       {

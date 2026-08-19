@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { OnInit, OnDestroy } from '@angular/core';
 import { ApiKeyDto, ApiKeysService } from '../../../core/services/ApiKeys.service';
 import { formatDate, formatRelative } from '../../../shared/utils/date-format.util';
+import { CurrentTabSelectors, TabCommunicationService } from '../../../core/common/TabService';
+
 type KeyStatus = 'live' | 'active' | 'expiring' | 'revoked';
 
 interface ApiKeyRow {
@@ -24,6 +26,9 @@ const STATUS_STYLES: Record<KeyStatus, { label: string; text: string; bg: string
   revoked:  { label: 'Revoked',  text: '#EF4444', bg: 'bg-[#EF4444]/5',  border: 'border-[#EF4444]/10', dot: 'bg-[#EF4444]/60' },
 };
 
+// Active/live keys first, then expiring, then revoked (backend auto-revokes expired keys)
+const STATUS_ORDER: Record<KeyStatus, number> = { live: 0, active: 0, expiring: 1, revoked: 2 };
+
 @Component({
   selector: 'api-keys',
   standalone: true,
@@ -31,28 +36,52 @@ const STATUS_STYLES: Record<KeyStatus, { label: string; text: string; bg: string
   templateUrl: `./api-keys.html`,
   styleUrl: `./api-keys.css`,
 })
-export class ApiKeysComponent implements OnInit, OnDestroy{
+export class ApiKeysComponent implements OnInit, OnDestroy {
   statusStyle = (status: KeyStatus) => STATUS_STYLES[status];
-
   private keysService = inject(ApiKeysService);
-  keys = computed(() => this.keysService.keys().map(toApiKeyRow));
+  tabService = inject(TabCommunicationService);
 
-  onRevoke(id: string)
-  {
-    this.keysService.RevokeAPiKey(id).subscribe(() => { this.keysService.refetch(); });
+  keys = computed(() =>
+    this.keysService.keys()
+      .map(toApiKeyRow)
+      .sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status])
+  );
+
+  // Revoke confirmation
+  pendingRevoke = signal<ApiKeyRow | null>(null);
+  isRevoking = signal(false);
+
+  requestRevoke(key: ApiKeyRow) {
+    this.pendingRevoke.set(key);
+  }
+
+  cancelRevoke() {
+    this.pendingRevoke.set(null);
+  }
+
+  confirmRevoke() {
+    const key = this.pendingRevoke();
+    if (!key) return;
+    this.isRevoking.set(true);
+    this.keysService.RevokeAPiKey(key.id).subscribe({
+      next: () => {
+        this.keysService.refetch();
+        this.isRevoking.set(false);
+        this.pendingRevoke.set(null);
+      },
+      error: () => this.isRevoking.set(false),
+    });
   }
 
   ngOnInit(): void {
-   this.keysService.refetch();
+    this.keysService.refetch();
+    this.tabService.setActiveTab(CurrentTabSelectors.APIKEYSTAB);
   }
 
-  ngOnDestroy(): void {
-  }
+  ngOnDestroy(): void {}
 }
 
-
-
-//HELPERS
+// HELPERS
 const EXPIRING_SOON_DAYS = 7;
 
 function toApiKeyRow(dto: ApiKeyDto): ApiKeyRow {

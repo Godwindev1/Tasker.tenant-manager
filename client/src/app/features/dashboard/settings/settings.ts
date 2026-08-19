@@ -5,6 +5,7 @@ import { SettingsService, SettingsDto } from '../../../core/services/Settings.Se
 import { DatePipe } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
 import { ActivatedRoute } from '@angular/router';
+import { CurrentTabSelectors, TabCommunicationService } from '../../../core/common/TabService';
 
 interface LinkedAccount {
   provider: string;
@@ -113,9 +114,11 @@ resendVerifyCode(): void {
   private settingsService = inject(SettingsService);
   private authService = inject(AuthService);
   private ActiveRoute = inject(ActivatedRoute);
+  tabService = inject(TabCommunicationService);
 
   ngOnInit(): void {
     //Link Error is set by The Backend link Google Login
+    this.tabService.setActiveTab(CurrentTabSelectors.SECURITYSETTINGSTAB);
     const LinkErrorCodes = ['Couldnt Access This Account', 'Email mismatch Between Google Account and Existing Tenant Account ', 'Already Linked', 'link Failed']
     const Index = this.ActiveRoute.snapshot.queryParamMap.get('linkError')  ?? null;
     this.ConnectMethodErrorMessage.set(
