@@ -132,7 +132,7 @@ resendVerifyCode(): void {
           this.email.set(res.emailAddress);
           this.is2faEnabled.set(res.is2FAEnabled);
           this.LastIP.set(res.lastLoginIp ?? 'SHIT');
-          this.lastLogin.set(res.lastLoginAt + 'Z');
+          this.lastLogin.set(res.lastLoginAt);
           this.isVerified.set(res.emailVerified ?? false);
 
           this.requestForm.patchValue({

@@ -8,3 +8,4 @@ export const GetJwtExpiryTime = () => {
     const jwtExpiresAt = Date.now() + expiresInMs;
     return jwtExpiresAt;
 }
+
