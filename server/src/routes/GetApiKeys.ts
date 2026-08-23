@@ -21,11 +21,11 @@ const router = Router();
 router.get("/", async (req, res, next ) => {
 
     const token = res.locals.token;
-    const hmac = HMACsign('/api/tenant/api-key/GetKeys', "");
+    const hmac = HMACsign('/api/api-keys/GetKeys', "");
     
     try {
     //remove body since enbdpoint does not need it 
-    const { data } = await apiClient.get<Array<ApiKeyDto>>('/api/tenant/api-key/GetKeys', {
+    const { data } = await apiClient.get<Array<ApiKeyDto>>('/api/api-keys/GetKeys', {
       headers: { 
         Authorization: `Bearer ${token}`,
         [timestampHeaderName]: hmac.timestamp,

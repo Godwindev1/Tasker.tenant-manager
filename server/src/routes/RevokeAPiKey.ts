@@ -8,7 +8,7 @@ const router = Router({ mergeParams: true });
 router.post('/:id/revoke', async (req, res) => {
   const { id } = req.params;
   
-  const path = `/api/tenant/apikeys/${id}/revoke`;
+  const path = `/api/api-keys/${id}/revoke`;
   const hmac = HMACsign(path, '');
 
   try {

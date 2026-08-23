@@ -12,10 +12,10 @@ const router = Router();
 router.post("/", async (req, res, next ) => {
 
     const token = res.locals.token;
-    const hmac = HMACsign('/api/tenant/api-key/generate', JSON.stringify(req.body));
+    const hmac = HMACsign('/api/api-keys/generate', JSON.stringify(req.body));
     
     try {
-    const { data } = await apiClient.post<Response>('/api/tenant/api-key/generate', req.body, {
+    const { data } = await apiClient.post<Response>('/api/api-keys/generate', req.body, {
       headers: { 
         Authorization: `Bearer ${token}`,
         [timestampHeaderName]: hmac.timestamp,
