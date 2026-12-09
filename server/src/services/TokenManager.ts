@@ -20,6 +20,7 @@ export async function ensureFreshAccessToken(req: Request): Promise<string> {
     throw new Error('NO_SESSION');
   }
 
+  //THIS PART BLOCKS THE CODE FROM CALLING REFRESH WHEN THE API RETURNS A JWT WITH LESS TIME THAN 15minutes
   const isExpiringSoon = !jwtExpiresAt || Date.now() > jwtExpiresAt - 60_000; // 1min buffer
   if (!isExpiringSoon) return jwt;
 
@@ -32,6 +33,8 @@ export async function ensureFreshAccessToken(req: Request): Promise<string> {
       [signatureHeaderName]: hmac.signature
     }
   });
+
+  console.log("Results", data);
 
     req.session.jwt = data.accessToken.token;
     req.session.jwtExpiresAt = GetJwtExpiryTime();
