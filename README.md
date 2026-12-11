@@ -84,7 +84,6 @@ flowchart LR
 | BFF | Express.js, Node.js |
 | Core API | ASP.NET Core (.NET 9), C# |
 | Data | SQL Server, Redis |
-| Messaging | RabbitMQ |
 | Testing | xUnit |
 
 ## Testing
